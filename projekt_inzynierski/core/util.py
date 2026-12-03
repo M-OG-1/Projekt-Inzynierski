@@ -5,6 +5,9 @@ import hmac
 import os
 import time
 from types import NoneType
+from typing import Any
+
+from flask import jsonify, Response
 
 from projekt_inzynierski.core.config import config_instance
 from projekt_inzynierski.core.database import DatabaseAccess
@@ -19,9 +22,16 @@ def check_password(login: str, password: str, db: DatabaseAccess) -> bool:
     h = hash_password(bytes(password, 'utf-16'), salt)
     return hmac.compare_digest(k, h)
 
-def new_user(login: str, password: str, perms: int, db: DatabaseAccess, alias=None) -> bool:
+def new_password(password: str) -> tuple[bytes, bytes]:
     salt = os.urandom(16)
-    k = hash_password(bytes(password, 'utf-16'), salt)
+    return hash_password(bytes(password, 'utf-16'), salt), salt
+
+def change_password(user_id: int, password: str, db: DatabaseAccess) -> bool:
+    k, salt = new_password(password)
+    return db.set_password(user_id, k, salt)
+
+def new_user(login: str, password: str, perms: int, db: DatabaseAccess, alias=None) -> bool:
+    k, salt = new_password(password)
     if k:
         return db.create_user(login, k, salt, perms, alias if alias else login)
     return False
@@ -56,4 +66,15 @@ def user_info(user_id: int, db: DatabaseAccess) -> dict | NoneType:
 
 def clear_token(token: bytes, db: DatabaseAccess):
     db.remove_token(token)
+
+def api_response(data: Any = None, message=None) -> Response:
+    if message:
+        return jsonify({"api_status": "OK", "message": message, "data": data if data else {}})
+    return jsonify({"api_status": "OK", "data": data if data else {}})
+
+def api_error(data: Any = None, message=None) -> Response:
+    if message:
+        return jsonify({"api_status": "FAILED", "message": message, "data": data if data else {}})
+    return jsonify({"api_status": "FAILED", "data": data if data else {}})
+
 

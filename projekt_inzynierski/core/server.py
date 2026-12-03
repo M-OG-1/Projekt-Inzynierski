@@ -30,12 +30,12 @@ import os
 from functools import wraps
 from types import NoneType
 
-from flask import Flask, request, redirect, session, render_template, send_file, make_response, url_for
+from flask import Flask, request, redirect, session, render_template, send_file, make_response, url_for, Response
 
 from .config import config_instance
 from .database import DatabaseAccess
 from .util import check_password, new_user, generate_token, user_id_by_token_refresh, user_info, user_id_by_token, \
-    clear_token
+    clear_token, api_response, api_error, api_error, api_response
 
 TOKEN_COOKIE_NAME = "auth_token"
 TOKEN_STR_ENCODING = "ascii"
@@ -43,7 +43,7 @@ TOKEN_STR_ENCODING = "ascii"
 decorator_counter = 0
 class AppServer(Flask):
     def __init__(self, import_name: str, root_path: str):
-        super().__init__(import_name)
+        super().__init__(import_name, static_url_path="/assets", static_folder="assets")
         self.db_path = root_path + os.sep + "data.db"
         self.db = DatabaseAccess(self.db_path)
         if self.db.first_init:
@@ -78,34 +78,45 @@ class AppServer(Flask):
         def root_route():
             return render_template("index.html")
 
-        @self.route("/auth_test")
+        @self.route("/dashboard")
+        @self.route("/home")
         @check_auth(0)
-        def auth_test(user_id, token):
-            d = user_info(user_id, self.db)
-            if d:
-                return render_template("auth_test_successful.html", **d), 200
-            return render_template("auth_test_failed.html"), 200
+        def user_route(user_id, token) -> tuple[str, int]:
+            return render_template("index.html"), 200
+
+        @self.route("/moderator-panel")
+        @check_auth(2)
+        def moderator_route(user_id, token) -> tuple[str, int]:
+            return render_template("index.html"), 200
+
+        @self.route("/admin")
+        @check_auth(2)
+        def admin_route(user_id, token) -> tuple[str, int]:
+            return render_template("index.html"), 200
 
         @self.route("/favicon.ico")
         def favicon():
             return send_file("favicon.ico", mimetype="image/x-icon")
 
+#       API
+
         @self.route("/api/login", methods=["POST"])
         def login():
             if "login" not in request.form.keys():
-                return render_template("index.html", status_message="login_fail"), 400
+                return api_error(message="No username provided"), 400
             l = request.form["login"]
             if "password" not in request.form.keys():
-                return render_template("index.html", status_message="login_fail"), 400
+                return api_error(message="No password provided"), 400
             p = request.form["password"]
             s = check_password(l, p, self.db)
             if s:
                 token = generate_token(l, self.db)
                 if token:
-                    r = redirect(url_for("home"))
+                    r = redirect(url_for("user_route"))
+                    # r = api_response(message="Logged in successfully, cookie set")
                     r.set_cookie(TOKEN_COOKIE_NAME, token.decode(TOKEN_STR_ENCODING))
-                    return r
-            return render_template("index.html", status_message="login_fail"), 401
+                    return r, 200
+            return api_error(message="Failed to log in"), 401
 
         @self.route("/api/logout", methods = ["GET", "POST"])
         @check_auth(0)
@@ -118,10 +129,10 @@ class AppServer(Flask):
         @self.route("/api/register", methods=["POST"])
         def register():
             if "login" not in request.form.keys():
-                return render_template("index.html", status_message="register_fail"), 400
+                return api_error(message="Login not provided"), 400
             l = request.form["login"]
             if "password" not in request.form.keys():
-                return render_template("index.html", status_message="register_fail"), 400
+                return api_error(message="Password not provided"), 400
             p = request.form["password"]
             if "alias" in request.form.keys():
                 s = new_user(l, p, 1, self.db, alias=request.form["alias"])
@@ -129,46 +140,52 @@ class AppServer(Flask):
                 s = new_user(l, p, 1, self.db)
 
             if s:
-                # TYMCZASOWE DANE NA POKAZ !!!
-                user_id = self.db.get_user_id(l)
-                self.db.create_module_data(user_id, ["example_module_1", "example_module_2", "123"], {"example_module_1337": {"task_1": True, "task_2": False, "task_3": True, "task_4": True, "task_5": False}, "example_module_DEADBEEF": {"task_134524366525": False}})
-                # !!!!!!!!!!!!!!!!!!!!!!!!!!!!
-                return render_template("index.html", status_message = "register_success"), 201
-            return render_template("index.html", status_message = "register_fail"), 200
+                return api_response(), 201
+            return api_response(), 400
 
-
-        @self.route("/home")
+        @self.route("/api/change_password", methods=["POST"])
         @check_auth(0)
-        def home(user_id, token):
-            return render_template("home.html"), 200
+        def change_password(user_id, token):
+            if "password" not in request.form.keys():
+                return api_error(message="Password not provided"), 400
 
-        @self.route("/admin")
-        @check_auth(2)
-        def admin_route(user_id, token):
-            return render_template("admin.html"), 200
+            p = request.form["password"]
+            if change_password(user_id, p, self.db):
+                return api_response(), 200
+            return api_error(), 400
 
-        @self.route("/api/sql", methods=["POST"])
-        @check_auth(2)
-        def sql(user_id, token):
-            if "query" not in request.form.keys():
-                return render_template("admin.html"), 400
-            q = request.form["query"]
-            r = self.db.query(q)
-            return render_template("admin.html", sql_query_result=r), 200
 
         @self.route("/api/own_data")
         @check_auth(0)
-        def own_data(user_id, token):
+        def own_data(user_id, token) -> tuple[Response, int]:
             i = user_info(user_id, self.db)
             if not i:
                 i = {}
             i["completed_modules"] = self.db.get_complete_modules(user_id)
-            return i, 200
+            return api_response(i), 200
 
         @self.route("/api/own_module_progress")
         @check_auth(0)
-        def own_module_progress(user_id, token):
+        def own_module_progress(user_id, token) -> tuple[Response, int]:
             p = self.db.get_module_progress(user_id)
             if not p:
-                return {}, 200
-            return p, 200
+                return api_error(), 400
+            return api_response(p), 200
+
+
+
+#       API dla moderatorów
+
+
+#       API Dla adminów
+
+
+
+        @self.route("/api/sql", methods=["POST"])
+        @check_auth(2)
+        def sql(user_id, token) -> tuple[Response, int]:
+            if "query" not in request.form.keys():
+                return api_error(message="No query provided"), 400
+            q = request.form["query"]
+            r = self.db.query(q)
+            return api_response(data=r), 200

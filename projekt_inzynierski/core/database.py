@@ -175,6 +175,14 @@ class DatabaseAccess:
             return False
         return True
 
+    def set_password(self, user_id: int, pass_hash: bytes, hash_salt: bytes) -> bool:
+        try:
+            self.db.execute("UPDATE Users set pass_hash = ?, hash_salt = ? WHERE user_id = ?", (pass_hash, hash_salt, user_id))
+            self._commit()
+        except Exception:
+            return False
+        return True
+
     def get_password_hash_and_salt(self, login: str) -> tuple[bytes, bytes] | tuple[None, None]:
         self.db.execute("SELECT pass_hash, hash_salt FROM Users WHERE login = ?", (login, ))
         f = self.db.fetchone()
