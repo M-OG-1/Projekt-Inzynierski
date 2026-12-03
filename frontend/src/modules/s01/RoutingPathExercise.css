@@ -1,0 +1,94 @@
+.routing-exercise {
+    display: grid;
+    gap: 16px;
+    padding: clamp(14px, 3vw, 23px);
+    border: 1px solid #ccd9e6;
+    border-radius: 12px;
+    background: #f7f9fc;
+    color: #172942;
+}
+
+.routing-heading, .routing-actions, .routing-scenarios, .routing-options > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.routing-heading { justify-content: space-between; }
+.routing-heading h3 { margin: 0; font-size: 1.2rem; }
+.routing-heading > span { font-size: .85rem; color: #465d76; }
+
+.routing-exercise button, .routing-options label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid #acbfd2;
+    border-radius: 7px;
+    background: #fff;
+    color: #173a59;
+    font: inherit;
+    cursor: pointer;
+}
+
+.routing-scenarios button { min-width: 46px; }
+.routing-exercise button[aria-current], .routing-options label:has(input:checked) {
+    background: #e2edf9;
+    border-color: #2a6398;
+}
+
+.routing-exercise button:focus-visible, .routing-options label:has(input:focus-visible) {
+    outline: 2px solid #2a6398;
+    outline-offset: 3px;
+}
+
+.routing-diagram {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.2vw, 14px);
+    padding: clamp(8px, 2vw, 16px);
+    border: 1px solid #d5e0eb;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.routing-device {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    justify-items: center;
+    text-align: center;
+    padding: 10px 6px;
+    border: 1px solid #d0dce8;
+    border-radius: 9px;
+    background: #f1f5fa;
+    font-size: .85rem;
+}
+
+.routing-device-active { background: #e2edf9; border-color: #769bc0; }
+.routing-device code { overflow-wrap: anywhere; }
+.routing-link { color: #69798a; display: inline-flex; }
+.routing-link-active { color: #245d90; }
+.routing-link svg { width: 20px; height: 20px; }
+.routing-link .routing-vertical { display: none; }
+
+.routing-options { min-width: 0; border: 0; margin: 0; padding: 0; }
+.routing-options legend { margin-bottom: 8px; font-weight: 600; }
+.routing-options input { margin: 0; accent-color: #245d90; }
+.routing-note { margin: 0; padding: 10px 12px; border-left: 3px solid #7298bd; background: #edf3fa; }
+.routing-actions { justify-content: flex-end; }
+.routing-exercise .routing-submit { background: #245580; color: #fff; border-color: #245580; }
+.routing-exercise button:disabled { opacity: .63; cursor: default; }
+
+@container (max-width: 530px) {
+    .routing-diagram { flex-direction: column; }
+    .routing-device { width: 100%; }
+    .routing-link .routing-vertical { display: block; }
+    .routing-link .routing-horizontal { display: none; }
+}
+
+.routing-exercise { container-type: inline-size; }

@@ -1,0 +1,402 @@
+/* Katalog i podsumowanie */
+
+.firewall-catalog {
+    margin-top: 20px;
+    color: #172033;
+}
+
+.firewall-overview {
+    padding: 22px;
+    background: #f1f5ff;
+    border: 1px solid #d9e3fc;
+    border-radius: 12px;
+}
+
+.firewall-kicker {
+    color: #335f9c;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+.firewall-overview h3 {
+    margin: 8px 0;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.firewall-overview p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.firewall-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.firewall-stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #dce5f4;
+    border-radius: 8px;
+}
+
+.firewall-stats strong {
+    color: #1944a9;
+    font-size: 18px;
+}
+
+.firewall-stats span {
+    color: #475569;
+    font-size: 12px;
+}
+
+/* Nawigacja i szczegóły sekcji */
+
+.firewall-browser {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.75fr) minmax(0, 1.75fr);
+    margin-top: 16px;
+    overflow: hidden;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+}
+
+.firewall-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    background: #f8fafc;
+    border-right: 1px solid #e1e8f0;
+}
+
+.admin-page .firewall-sections button {
+    display: flex;
+    align-items: start;
+    gap: 9px;
+    width: 100%;
+    padding: 10px 8px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.45;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.admin-page .firewall-sections button[aria-pressed="true"] {
+    color: #17439c;
+    font-weight: 700;
+    background: white;
+    border-color: #b7c9f9;
+}
+
+.firewall-section-index {
+    color: #718198;
+    font-variant-numeric: tabular-nums;
+}
+
+.firewall-detail {
+    min-width: 0;
+    padding: 18px;
+}
+
+.firewall-detail h4 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.firewall-detail .firewall-goal {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.firewall-detail h5 {
+    margin: 18px 0 10px;
+    font-size: 14px;
+}
+
+.firewall-detail h6 {
+    margin: 12px 0 6px;
+    color: #35527c;
+    font-size: 12px;
+}
+
+/* Rozwijane lekcje i ćwiczenia */
+
+.firewall-entry {
+    margin: 8px 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.firewall-entry summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.firewall-entry summary::before {
+    content: '▸';
+    color: #64748b;
+    font-size: 13px;
+}
+
+.firewall-entry[open] summary::before {
+    content: '▾';
+}
+
+.firewall-entry summary:hover {
+    background: #f6f9fc;
+}
+
+.firewall-entry-number {
+    color: #64748b;
+}
+
+.firewall-entry-body {
+    padding: 0 14px 14px 30px;
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.6;
+    border-top: 1px solid #eef2f6;
+}
+
+.firewall-entry-body p {
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.firewall-entry-body ul {
+    margin: 8px 0;
+    padding-left: 18px;
+}
+
+.firewall-entry-body small {
+    color: #64748b;
+}
+
+.firewall-chip {
+    display: inline-block;
+    padding: 2px 6px;
+    color: #2f5ba1;
+    font-size: 10px;
+    white-space: nowrap;
+    background: #eff6ff;
+    border: 1px solid #dae5fa;
+    border-radius: 50px;
+}
+
+.firewall-chip-muted {
+    color: #64748b;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.firewall-exercise summary span:first-of-type {
+    flex: 1;
+}
+
+.firewall-hint {
+    padding: 10px;
+    color: #775f25 !important;
+    font-size: 12px;
+    background: #fffbeb;
+    border: 1px solid #fef0bf;
+    border-radius: 8px;
+}
+
+.firewall-message {
+    margin-top: 18px;
+    padding: 16px;
+    font-size: 13px;
+    border: 1px solid #d9e3ef;
+    border-radius: 8px;
+}
+
+.firewall-message p {
+    margin-top: 0;
+}
+
+/* Układ na węższych ekranach */
+
+@media (max-width: 900px) {
+    .firewall-browser {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .firewall-sections {
+        border-right: 0;
+        border-bottom: 1px solid #e1e8f0;
+    }
+}
+
+@media (max-width: 560px) {
+    .firewall-overview {
+        padding: 14px;
+    }
+
+    .firewall-detail {
+        padding: 12px;
+    }
+
+    .firewall-entry summary {
+        flex-wrap: wrap;
+    }
+}
+
+/* Podgląd i treść lekcji */
+
+.firewall-chip-ready {
+    color: #155e3c;
+    background: #e8f7ee;
+    border-color: #b9e4ca;
+}
+
+.firewall-preview-action {
+    margin-top: 15px;
+}
+
+.admin-page .firewall-preview-action button,
+.admin-page .firewall-exercise-form button {
+    padding: 9px 13px;
+    color: #1944a9;
+    font-weight: 650;
+    background: #eaf1ff;
+    border: 1px solid #9db9ea;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-page .firewall-preview-action button:disabled,
+.admin-page .firewall-exercise-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.firewall-full-lesson {
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.firewall-full-lesson section {
+    margin-top: 15px;
+    border-top: 1px solid #e6ecf3;
+}
+
+.firewall-full-lesson h6 {
+    color: #1a3562;
+    font-size: 13px;
+}
+
+.firewall-duration {
+    color: #475569;
+    font-size: 12px;
+}
+
+.firewall-example {
+    margin: 10px 0;
+    padding: 12px;
+    background: #eef4ff;
+    border: 1px solid #d6e5ff;
+    border-radius: 8px;
+}
+
+.firewall-example ol {
+    padding-left: 19px;
+}
+
+.firewall-learning-note {
+    padding: 9px 12px;
+    background: #fffaf0;
+    border-left: 3px solid #a68b35;
+}
+
+/* Formularz ćwiczenia i wynik */
+
+.firewall-exercise-preview {
+    margin-top: 16px;
+    border-top: 1px solid #d9e3f0;
+}
+
+.firewall-exercise-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.firewall-exercise-form label {
+    display: grid;
+    gap: 5px;
+}
+
+.firewall-exercise-form label span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-page .firewall-exercise-form input,
+.admin-page .firewall-exercise-form select {
+    width: 100%;
+    min-width: 0;
+    max-width: 450px;
+    padding: 9px;
+    color: #172033;
+    font: inherit;
+    background: white;
+    border: 1px solid #bac9df;
+    border-radius: 7px;
+}
+
+.firewall-exercise-form button {
+    justify-self: start;
+}
+
+.firewall-score {
+    margin-top: 15px;
+    padding: 13px;
+    background: #f5f9ff;
+    border: 1px solid #bfd4e7;
+    border-radius: 9px;
+}
+
+.firewall-score ul {
+    padding-left: 16px;
+}
+
+.firewall-score li {
+    margin: 7px 0;
+}
+
+.firewall-score small {
+    color: #475569;
+}
+
+.firewall-error {
+    color: #991b1b;
+}
+
+.firewall-outdated-result {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    color: #70531e;
+    font-size: 12px;
+    line-height: 1.55;
+    background: #fffaf0;
+    border: 1px solid #e8d39b;
+    border-radius: 7px;
+}

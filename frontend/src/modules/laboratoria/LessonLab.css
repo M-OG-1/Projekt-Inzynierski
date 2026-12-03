@@ -1,0 +1,84 @@
+.lesson-lab-slot {
+    margin-block: 24px;
+}
+
+.lesson-lab-slot .addressing-lab {
+    margin-block: 0 10px;
+}
+
+.lesson-lab-choices {
+    border: 0;
+    padding: 0;
+    margin: 14px 0;
+    min-width: 0;
+}
+
+.lesson-lab-choices legend,
+.lesson-lab-field {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.lesson-lab-choices > div,
+.lesson-lab-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.lesson-lab button,
+.lesson-lab-next,
+.lesson-lab-field input,
+.lesson-lab-flow span {
+    border: 1px solid var(--addressing-line);
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+    padding: 7px 10px;
+}
+
+.lesson-lab button,
+.lesson-lab-next {
+    cursor: pointer;
+}
+
+.lesson-lab button[aria-pressed='true'] {
+    background: var(--addressing-selected);
+    border-color: var(--addressing-accent);
+    color: var(--addressing-accent);
+}
+
+.lesson-lab-next {
+    color: var(--addressing-accent);
+    font-weight: 600;
+}
+
+.lesson-lab-field {
+    display: grid;
+    gap: 5px;
+    width: min(100%, 16rem);
+}
+
+.lesson-lab-field input {
+    min-width: 0;
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.lesson-lab-flow span {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .9rem;
+}
+
+.lesson-lab-rules {
+    padding-inline-start: 22px;
+}
+
+.lesson-lab-rules li + li {
+    margin-top: 8px;
+}
+
+.lesson-lab-rules button {
+    margin-inline-start: 8px;
+}

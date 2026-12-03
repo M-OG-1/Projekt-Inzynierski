@@ -1,0 +1,38 @@
+.fw-rule-editor { display: grid; gap: 12px; margin-top: 15px; color: #233148; }
+.fw-rule-note { background: #f0f5ff; border: 1px solid #d5e0fa; border-radius: 8px; padding: 11px; font-size: 12px; line-height: 1.65; }
+.fw-default-policy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.fw-default-policy code { padding: 5px 8px; background: #e8f0ff; border-radius: 5px; }
+.fw-default-policy span { color: #61728a; font-size: 11px; }
+.fw-rule-editor h6 { font-size: 13px; margin: 4px 0 0; }
+.fw-rule-help { color: #576579; line-height: 1.6; margin: 0; }
+.fw-rule-stack { display: grid; gap: 10px; }
+.fw-rule { background: #f8fafc; border: 1px solid #dae2ec; border-radius: 9px; padding: 10px; }
+.fw-rule-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.fw-rule-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.admin-page .fw-rule-editor button { background: #edf3ff; border: 1px solid #b9c9e6; border-radius: 6px; color: #214686; cursor: pointer; font-size: 11px; padding: 7px 10px; font-weight: 650; }
+.admin-page .fw-rule-editor button:disabled { opacity: .48; cursor: not-allowed; }
+.fw-rule-fields, .fw-probe-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.fw-rule-fields label, .fw-probe-form label { display: grid; gap: 5px; font-weight: 600; font-size: 11px; }
+.admin-page .fw-rule-editor input, .admin-page .fw-rule-editor select { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; padding: 8px; border: 1px solid #becce0; border-radius: 6px; color: #263248; background: #fff; font: inherit; }
+.fw-probe { border-top: 1px solid #dce5f0; margin-top: 4px; padding-top: 14px; }
+.fw-probe p { margin: 8px 0; }
+.fw-probe-form { margin-top: 11px; }
+.fw-probe-form button { justify-self: start; align-self: end; }
+.fw-probe-result { padding: 10px 12px; margin-top: 10px; border-radius: 7px; border: 1px solid #c3d6e0; }
+.fw-allowed { background: #effbf3; color: #16603c; }
+.fw-denied { background: #fff4f1; color: #8d3430; }
+.fw-submit-panel { padding-top: 14px; border-top: 1px solid #dce5f0; }
+.fw-submit-panel p { margin: 0 0 10px; }
+.admin-page .fw-submit-panel button { background: #214fbd; color: #fff; border-color: #214fbd; font-size: 12px; }
+@media (max-width: 620px) { .fw-rule-fields, .fw-probe-form { grid-template-columns: minmax(0, 1fr); } }
+
+.fw-audit-panel { border-top: 1px solid #dce5f0; padding-top: 15px; display: grid; gap: 9px; }
+.fw-audit-panel h6, .fw-audit-panel p { margin: 0; }
+.fw-audit-panel p { font-size: 12px; line-height: 1.65; }
+.fw-audit-panel > button { justify-self: start; }
+.fw-audit-result { background: #f5f8fc; border: 1px solid #c9d6e8; border-radius: 8px; padding: 12px; display: grid; gap: 9px; font-size: 12px; }
+.fw-audit-result ul { margin: 0; padding-left: 20px; }
+.fw-audit-result li { margin-bottom: 7px; line-height: 1.55; overflow-wrap: anywhere; }
+.fw-audit-result code { font-size: 11px; }
+.fw-audit-result small { color: #64748b; line-height: 1.6; }
+.fw-audit-examples { display: grid; gap: 6px; }

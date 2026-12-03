@@ -68,7 +68,7 @@ post_endpoint "/api/register" "login=$LOGIN&password=$PASSWORD" '{"api_status":"
 post_endpoint "/api/login" "login=$LOGIN&password=$PASSWORD" '{"api_status":"OK","data":{},"message":"Logged in successfully, cookie set"}'
 
 EXAMPLE_3="$LOGIN"_example3
-get_endpoint "/api/own_module_progress" "{\"api_status\":\"OK\",\"data\":{\"$EXAMPLE_3\":{\"task1\":true,\"task2\":false}}}"
+get_endpoint "/api/own_module_progress" '{"api_status":"FAILED","data":{}}'
 
 post_endpoint "/api/sql" "query=SELECT * FROM Users;" '{"api_status":"FAILED","data":{},"message":"Unauthorized"}'
 

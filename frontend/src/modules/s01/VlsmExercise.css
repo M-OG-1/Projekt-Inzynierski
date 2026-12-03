@@ -1,0 +1,63 @@
+.vlsm-exercise {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    color: #172942;
+    text-align: start;
+}
+
+.vlsm-exercise > p { margin: 0; line-height: 1.5; }
+.addressing-content .vlsm-exercise h2 { font-size: 1.2rem; margin: 0 0 8px; }
+
+.vlsm-exercise > section,
+.vlsm-table {
+    min-width: 0;
+    border: 1px solid #d5e0eb;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.vlsm-exercise > section { padding: clamp(8px, 2vw, 16px); }
+.vlsm-map { display: flex; min-height: 48px; border-radius: 7px; overflow: hidden; background: #f1f5fa; }
+.vlsm-map > div { display: grid; align-items: center; min-width: 0; overflow: hidden; text-align: center; color: #172f49; }
+.vlsm-map .staff { background: #346291; color: white; }
+.vlsm-map .servers { background: #b6d5e8; }
+.vlsm-map .admin { background: #bfded7; }
+.vlsm-map .conflict { background: repeating-linear-gradient(135deg, #f8d0d0 0 6px, #fbe4e4 6px 12px); color: #742526; }
+.vlsm-map span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
+.vlsm-bounds, .vlsm-actions { display: flex; gap: 8px; align-items: center; }
+.vlsm-bounds { justify-content: space-between; margin-top: 8px; font-size: .85rem; color: #465d76; }
+.vlsm-table { overflow-x: auto; }
+.vlsm-table table { width: 100%; min-width: 500px; border-collapse: collapse; text-align: left; }
+.vlsm-table :is(th, td) { padding: 10px 12px; border-bottom: 1px solid #d5e0eb; }
+.vlsm-table tbody tr:last-child > * { border-bottom: 0; }
+.vlsm-table thead { background: #f1f5fa; }
+.vlsm-table input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 110px;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #acbfd2;
+    border-radius: 7px;
+    color: #173a59;
+    background: #fff;
+    font: inherit;
+    font-family: monospace;
+}
+.vlsm-table small { display: block; margin-top: 5px; color: #922f30; }
+.vlsm-actions { flex-wrap: wrap; justify-content: flex-end; }
+.vlsm-actions > span { margin-inline-end: auto; font-size: .85rem; color: #465d76; }
+.vlsm-actions button {
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid #245580;
+    border-radius: 7px;
+    color: #fff;
+    background: #245580;
+    font: inherit;
+    cursor: pointer;
+}
+.vlsm-actions button:disabled { opacity: .63; cursor: default; }
+.vlsm-exercise :is(button, input):focus-visible { outline: 2px solid #2a6398; outline-offset: 3px; }
+.vlsm-sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }

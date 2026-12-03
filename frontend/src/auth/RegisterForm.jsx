@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { readApiResponse } from '../apiResponse.js'
 import AuthSwitch from './AuthSwitch.jsx'
 
 export default function RegisterForm({ onSuccess, onBack }) {
@@ -26,12 +27,15 @@ export default function RegisterForm({ onSuccess, onBack }) {
         body: formData,
       })
 
-      if (response.status === 201) {
+      const result = await readApiResponse(response)
+      if (response.ok && (result.success ?? response.status === 201)) {
         onSuccess()
         return
       }
 
-      if (response.status === 200) {
+      if (result.message) {
+        setError(result.message)
+      } else if (response.status === 200) {
         setError('Nie udało się założyć konta. Login może być już zajęty.')
       } else {
         setError('Wystąpił błąd serwera. Spróbuj ponownie.')

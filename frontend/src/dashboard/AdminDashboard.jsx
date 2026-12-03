@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FirewallCatalog from '../modules/FirewallCatalog.jsx'
 import './AdminDashboard.css'
 
 const sections = [
@@ -63,6 +64,7 @@ export default function AdminDashboard() {
           <section className="admin-section" aria-labelledby="admin-section-title">
             <h2 id="admin-section-title">{activeSection.label}</h2>
             <p>{activeSection.description}</p>
+            {activeSection.id === 'modules' && <FirewallCatalog />}
 
           </section>
         </div>

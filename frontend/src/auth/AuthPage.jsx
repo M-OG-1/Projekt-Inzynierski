@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { readApiResponse } from '../apiResponse.js'
 import AuthSwitch from './AuthSwitch.jsx'
 import RegisterForm from './RegisterForm.jsx'
 import favicon from '../assets/favicon.ico'
@@ -33,12 +34,10 @@ export default function AuthPage() {
         body: formData,
       })
 
-      if (response.status === 401) {
-        setError('Niepoprawny login lub hasło.')
-        return
-      }
+      const loginResult = await readApiResponse(response)
+      const legacySuccess = response.redirected && ['/home', '/dashboard'].includes(new URL(response.url).pathname)
 
-      if (response.ok && new URL(response.url).pathname === '/home') {
+      if (response.ok && (loginResult.success ?? legacySuccess)) {
         const accountResponse = await fetch('/api/own_data', {
           cache: 'no-store',
         })
@@ -48,12 +47,19 @@ export default function AuthPage() {
           return
         }
 
-        const account = await accountResponse.json()
+        const accountResult = await readApiResponse(accountResponse)
+        const account = accountResult.data
+        if (accountResult.success === false || account?.perms == null) {
+          setError(accountResult.message || 'Nie udało się odczytać danych konta.')
+          return
+        }
         window.location.assign(account.perms >= 2 ? '/admin' : '/home')
         return
       }
 
-      setError('Nie udało się zalogować. Spróbuj ponownie.')
+      setError(loginResult.message || (response.status === 401
+        ? 'Niepoprawny login lub hasło.'
+        : 'Nie udało się zalogować. Spróbuj ponownie.'))
     } catch {
       setError('Nie udało się dokończyć logowania. Spróbuj ponownie.')
     } finally {

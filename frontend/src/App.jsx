@@ -5,11 +5,11 @@ import Dashboard from './dashboard/Dashboard.jsx'
 export default function App() {
   const path = window.location.pathname
 
-  if (path === '/admin') {
+  if (path === '/admin' || path === '/moderator-panel') {
     return <AdminDashboard />
   }
 
-  if (path === '/home') {
+  if (path === '/home' || path === '/dashboard') {
     return <Dashboard />
   }
 

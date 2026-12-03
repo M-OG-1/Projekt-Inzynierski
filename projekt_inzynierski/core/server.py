@@ -144,9 +144,6 @@ class AppServer(Flask):
                 s = new_user(l, p, 1, self.db)
 
             if s:
-                # Dane testowe
-                user_id = self.db.get_user_id(l)
-                self.db.create_module_data(user_id, [l + "_example1", l + "_example2"], {l + "_example3": {"task1": True, "task2": False}})
                 return api_response(), 201
             return api_response(), 400
 
@@ -176,7 +173,7 @@ class AppServer(Flask):
         def own_module_progress(user_id, token) -> tuple[Response, int]:
             p = self.db.get_module_progress(user_id)
             if p is None:
-                return api_error(), 400
+                return api_response(), 200
             return api_response(p), 200
 
 

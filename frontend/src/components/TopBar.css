@@ -1,0 +1,54 @@
+.app-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e1e8f0;
+}
+
+.app-topbar-inner {
+    box-sizing: border-box;
+    width: min(100%, 1120px);
+    min-height: 72px;
+    margin-inline: auto;
+    padding: 12px 24px;
+    justify-content: space-between;
+}
+
+.app-topbar-inner,
+.app-topbar-brand,
+.app-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.app-topbar-brand {
+    font-weight: 700;
+}
+
+.app-topbar-brand svg {
+    color: #2559d5;
+}
+
+.app-topbar-actions form {
+    margin: 0;
+}
+
+.app-topbar-actions a,
+.app-topbar-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: 1px solid #d0dbe8;
+    border-radius: 8px;
+    background: #fff;
+    color: #17345d;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.app-topbar-actions a:hover,
+.app-topbar-actions button:hover {
+    background: #eff6ff;
+}

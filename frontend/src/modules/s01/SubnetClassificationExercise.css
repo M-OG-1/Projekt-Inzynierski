@@ -1,0 +1,67 @@
+.subnet-exercise { display: grid; gap: 20px; color: #172539; }
+.subnet-exercise p, .subnet-exercise h3 { margin: 0 0 8px; }
+.subnet-workbench { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.subnet-topology {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 184px;
+    padding: 14px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    background: radial-gradient(circle, #c0cede 1px, transparent 1px) #f8fafc;
+    background-size: 15px 15px;
+}
+.subnet-device { display: grid; justify-items: center; gap: 6px; padding: 10px; text-align: center; }
+button.subnet-device, .subnet-tile, .subnet-role-action, .subnet-reset {
+    border: 1px solid #aebed0;
+    border-radius: 6px;
+    background: #fff;
+    color: #1b3857;
+    font: inherit;
+    cursor: pointer;
+}
+button.subnet-device[aria-expanded='true'], .subnet-tile[aria-pressed='true'] {
+    background: #deebf8;
+    border-color: #3a689a;
+}
+.subnet-cable { flex: 0 1 86px; min-width: 12px; border-top: 2px solid #70859c; }
+.subnet-config { padding: 14px; border: 1px solid #d5deea; border-radius: 8px; }
+.subnet-config dl { margin: 12px 0; }
+.subnet-config dd { margin: 4px 0 0; }
+.subnet-config label { display: grid; gap: 4px; }
+.subnet-config input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #aebed0;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font: inherit;
+}
+.subnet-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.subnet-tile { min-height: 40px; padding: 6px 9px; font-family: ui-monospace, Consolas, monospace; }
+.subnet-tile[draggable='true'] { cursor: grab; }
+.subnet-tile[draggable='true']:active { cursor: grabbing; }
+.subnet-pool { min-height: 40px; align-items: center; border-radius: 6px; }
+.subnet-exercise [data-drop-active='true'] { outline: 2px solid #3a689a; background: #e7f1fb; }
+.subnet-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-block: 10px; }
+.subnet-role { min-width: 0; min-height: 96px; border: 1px solid #d5deea; border-radius: 7px; }
+.subnet-role-action { width: 100%; min-height: 42px; padding: 6px; background: #eaf0f6; border: 0; font-weight: 650; }
+.subnet-role-action[aria-disabled='false']:hover { background: #d7e7f7; }
+.subnet-role-action[aria-disabled='true'] { cursor: default; }
+.subnet-role .subnet-tiles { padding: 6px; }
+.subnet-role .subnet-tile { overflow-wrap: anywhere; max-width: 100%; }
+.subnet-reset { padding: 6px 9px; }
+.subnet-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.subnet-footer button { padding: 9px 14px; border: 0; border-radius: 6px; background: #284766; color: #fff; font: inherit; }
+.subnet-footer button:disabled { opacity: .6; }
+.subnet-exercise :focus-visible { outline: 2px solid #286296; outline-offset: 2px; }
+.addressing-content .firewall-exercise-preview:has(> .subnet-exercise),
+.addressing-content:has(.subnet-exercise) > .addressing-actions { border-top: 0; }
+@media (max-width: 1000px) {
+    .subnet-workbench { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+    .subnet-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
