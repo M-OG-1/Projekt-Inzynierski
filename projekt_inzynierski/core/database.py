@@ -177,9 +177,10 @@ class DatabaseAccess:
 
     def set_password(self, user_id: int, pass_hash: bytes, hash_salt: bytes) -> bool:
         try:
-            self.db.execute("UPDATE Users set pass_hash = ?, hash_salt = ? WHERE user_id = ?", (pass_hash, hash_salt, user_id))
+            self.db.execute("UPDATE Users set pass_hash = ?, hash_salt = ? WHERE id = ?", (base64.encodebytes(pass_hash), base64.encodebytes(hash_salt), user_id))
             self._commit()
-        except Exception:
+        except Exception as e:
+            print(e)
             return False
         return True
 

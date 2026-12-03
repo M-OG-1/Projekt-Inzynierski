@@ -32,6 +32,7 @@ from types import NoneType
 
 from flask import Flask, request, redirect, session, render_template, send_file, make_response, url_for, Response
 
+from . import util
 from .config import config_instance
 from .database import DatabaseAccess
 from .util import check_password, new_user, generate_token, user_id_by_token_refresh, user_info, user_id_by_token, \
@@ -67,7 +68,10 @@ class AppServer(Flask):
                                         return func(user_id, token)
                             else:
                                 return func(user_id, token)
-                    r = redirect(url_for("root_route"))
+                    if "api" in request.path:
+                        r = api_error(message="Unauthorized")
+                    else:
+                        r = redirect(url_for("root_route"))
                     r.headers["WWW-Authenticate"] = "Bearer"
                     return r
 
@@ -78,7 +82,6 @@ class AppServer(Flask):
         def root_route():
             return render_template("index.html")
 
-        @self.route("/dashboard")
         @self.route("/home")
         @check_auth(0)
         def user_route(user_id, token) -> tuple[str, int]:
@@ -96,7 +99,7 @@ class AppServer(Flask):
 
         @self.route("/favicon.ico")
         def favicon():
-            return send_file("favicon.ico", mimetype="image/x-icon")
+            return send_file("assets/favicon.ico", mimetype="image/x-icon")
 
 #       API
 
@@ -112,8 +115,8 @@ class AppServer(Flask):
             if s:
                 token = generate_token(l, self.db)
                 if token:
-                    r = redirect(url_for("user_route"))
-                    # r = api_response(message="Logged in successfully, cookie set")
+                    # r = redirect(url_for("user_route"))
+                    r = api_response(message="Logged in successfully, cookie set")
                     r.set_cookie(TOKEN_COOKIE_NAME, token.decode(TOKEN_STR_ENCODING))
                     return r, 200
             return api_error(message="Failed to log in"), 401
@@ -122,7 +125,8 @@ class AppServer(Flask):
         @check_auth(0)
         def logout(user_id, token):
             clear_token(token, self.db)
-            r = redirect(url_for("root_route"))
+            # r = redirect(url_for("root_route"))
+            r = api_response(message="Logged out successfully")
             r.set_cookie(TOKEN_COOKIE_NAME, '', expires=0)
             return r
 
@@ -140,6 +144,9 @@ class AppServer(Flask):
                 s = new_user(l, p, 1, self.db)
 
             if s:
+                # Dane testowe
+                user_id = self.db.get_user_id(l)
+                self.db.create_module_data(user_id, [l + "_example1", l + "_example2"], {l + "_example3": {"task1": True, "task2": False}})
                 return api_response(), 201
             return api_response(), 400
 
@@ -150,7 +157,7 @@ class AppServer(Flask):
                 return api_error(message="Password not provided"), 400
 
             p = request.form["password"]
-            if change_password(user_id, p, self.db):
+            if util.change_password(user_id, p, self.db):
                 return api_response(), 200
             return api_error(), 400
 
@@ -168,7 +175,7 @@ class AppServer(Flask):
         @check_auth(0)
         def own_module_progress(user_id, token) -> tuple[Response, int]:
             p = self.db.get_module_progress(user_id)
-            if not p:
+            if p is None:
                 return api_error(), 400
             return api_response(p), 200
 
@@ -188,4 +195,13 @@ class AppServer(Flask):
                 return api_error(message="No query provided"), 400
             q = request.form["query"]
             r = self.db.query(q)
-            return api_response(data=r), 200
+            r2 = []
+            for row in r:
+                rv = []
+                for e in row:
+                    if type(e) == bytes:
+                        rv.append(e.decode('utf-8'))
+                    else:
+                        rv.append(e)
+                r2.append(rv)
+            return api_response(data=r2), 200
