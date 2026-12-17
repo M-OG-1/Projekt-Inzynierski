@@ -34,8 +34,9 @@ from types import NoneType
 from flask import Flask, request, redirect, session, render_template, send_file, make_response, url_for, Response
 
 from . import util
-from .config import config_instance
+from .config import get_config, init_config
 from .database import DatabaseAccess
+from .logging import log_init, log_bad_request, log_info, log_unauthorized, log_access_info
 from .util import check_password, new_user, generate_token, user_id_by_token_refresh, user_info, user_id_by_token, \
     clear_token, api_response, api_error, api_error, api_response
 
@@ -44,10 +45,24 @@ TOKEN_STR_ENCODING = "ascii"
 
 decorator_counter = 0
 class AppServer(Flask):
-    def __init__(self, import_name: str, root_path: str):
+
+    def devel_start(self):
+        self.run(host=get_config()["bind_address"], ssl_context=("cert.pem", "key.pem"))
+
+    # TODO: Przetestować na nginx
+    def _get_request_ip(self):
+        if self.proxy_ip_header:
+            return request.environ.get(self.proxy_ip_header, request.remote_addr)
+        return request.remote_addr
+
+    def __init__(self, import_name: str, root_path: str, proxy_ip_header: str | NoneType):
         super().__init__(import_name, static_url_path="/assets", static_folder="assets")
+        init_config(self.root_path + os.sep + "app_config.json")
+        log_init(self.root_path + os.sep + "logs")
+        log_info("Server Init")
         self.db_path = root_path + os.sep + "data.db"
         self.db = DatabaseAccess(self.db_path)
+        self.proxy_ip_header = proxy_ip_header
         if self.db.first_init:
             new_user("admin", "admin", 2, self.db)
 
@@ -55,9 +70,11 @@ class AppServer(Flask):
             def _decorator(func):
                 @wraps(func)
                 def _wrapper():
+                    perms_check = False
+                    user_id = -1
                     if TOKEN_COOKIE_NAME in request.cookies.keys():
                         token = bytes(request.cookies[TOKEN_COOKIE_NAME].strip(), TOKEN_STR_ENCODING)
-                        if config_instance["auto_refresh_tokens"]:
+                        if get_config()["auto_refresh_tokens"]:
                             user_id = user_id_by_token_refresh(token, self.db)
                         else:
                             user_id = user_id_by_token(token, self.db)
@@ -67,11 +84,22 @@ class AppServer(Flask):
                                 if info:
                                     if info["perms"] >= perm_level:
                                         return func(user_id, token)
+                                    else:
+                                        perms_check = True
                             else:
                                 return func(user_id, token)
+
                     if "api" in request.path:
+                        if perms_check:
+                            log_unauthorized(self._get_request_ip(), request.path, "API access, failed permissions check", user_id)
+                        else:
+                            log_unauthorized(self._get_request_ip(), request.path, "API access", user_id)
                         r = api_error(message="Unauthorized")
                     else:
+                        if perms_check:
+                            log_unauthorized(self._get_request_ip(), request.path, "Resource access, failed permissions check", user_id)
+                        else:
+                            log_unauthorized(self._get_request_ip(), request.path, "Resource access", user_id)
                         r = redirect(url_for("root_route"))
                     r.headers["WWW-Authenticate"] = "Bearer"
                     return r
@@ -107,9 +135,11 @@ class AppServer(Flask):
         @self.route("/api/login", methods=["POST"])
         def login():
             if "login" not in request.form.keys():
+                log_bad_request(self._get_request_ip(), request.path, "No username provided")
                 return api_error(message="No username provided"), 400
             l = request.form["login"]
             if "password" not in request.form.keys():
+                log_bad_request(self._get_request_ip(), request.path, "No password provided")
                 return api_error(message="No password provided"), 400
             p = request.form["password"]
             s = check_password(l, p, self.db)
@@ -120,6 +150,7 @@ class AppServer(Flask):
                     r = api_response(message="Logged in successfully, cookie set")
                     r.set_cookie(TOKEN_COOKIE_NAME, token.decode(TOKEN_STR_ENCODING))
                     return r, 200
+            log_unauthorized(self._get_request_ip(), request.path, "Login failed for username: " + l)
             return api_error(message="Failed to log in"), 401
 
         @self.route("/api/logout", methods = ["GET", "POST"])
@@ -127,6 +158,7 @@ class AppServer(Flask):
         def logout(user_id, token):
             clear_token(token, self.db)
             # r = redirect(url_for("root_route"))
+            log_access_info(self._get_request_ip(), request.path, "Logout", user_id)
             r = api_response(message="Logged out successfully")
             r.set_cookie(TOKEN_COOKIE_NAME, '', expires=0)
             return r
@@ -134,10 +166,12 @@ class AppServer(Flask):
         @self.route("/api/register", methods=["POST"])
         def register():
             if "login" not in request.form.keys():
-                return api_error(message="Login not provided"), 400
+                log_bad_request(self._get_request_ip(), request.path, "No username provided")
+                return api_error(message="No username provided"), 400
             l = request.form["login"]
             if "password" not in request.form.keys():
-                return api_error(message="Password not provided"), 400
+                log_bad_request(self._get_request_ip(), request.path, "No password provided")
+                return api_error(message="No password provided"), 400
             p = request.form["password"]
             if "alias" in request.form.keys():
                 s = new_user(l, p, 1, self.db, alias=request.form["alias"])
@@ -145,17 +179,21 @@ class AppServer(Flask):
                 s = new_user(l, p, 1, self.db)
 
             if s:
+                log_access_info(self._get_request_ip(), request.path, "New user registered: " + l)
                 return api_response(), 201
+            log_access_info(self._get_request_ip(), request.path, "Registration failed")
             return api_response(), 400
 
         @self.route("/api/change_password", methods=["POST"])
         @check_auth(0)
         def change_password(user_id, token):
             if "password" not in request.form.keys():
-                return api_error(message="Password not provided"), 400
+                log_bad_request(self._get_request_ip(), request.path, "No password provided")
+                return api_error(message="No password provided"), 400
 
             p = request.form["password"]
             if util.change_password(user_id, p, self.db):
+                log_access_info(self._get_request_ip(), request.path, "Password changed", user_id)
                 return api_response(), 200
             return api_error(), 400
 
@@ -167,6 +205,7 @@ class AppServer(Flask):
             if not i:
                 i = {}
             i["completed_modules"] = self.db.get_complete_modules(user_id)
+            log_access_info(self._get_request_ip(), request.path, "Requested own data", user_id)
             return api_response(i), 200
 
         @self.route("/api/own_module_progress")
@@ -175,16 +214,34 @@ class AppServer(Flask):
             p = self.db.get_module_progress(user_id)
             if p is None:
                 return api_response(), 200
+            log_access_info(self._get_request_ip(), request.path, "Requested own module progress", user_id)
             return api_response(p), 200
-
-
-
-#       API dla moderatorów
-
 
 #       API Dla adminów
 
+        @self.route("/api/get_config", methods=["GET"])
+        @check_auth(2)
+        def get_config_r(user_id, token) -> tuple[Response, int]:
+            log_access_info(self._get_request_ip(), request.path, "Requested config", user_id)
+            return api_response(data=get_config()), 200
 
+        @self.route("/api/set_config_value", methods=["POST"])
+        @check_auth(2)
+        def set_config_value(user_id, token) -> tuple[Response, int]:
+            if "key" not in request.form.keys():
+                log_bad_request(self._get_request_ip(), request.path, "No key provided")
+                return api_error(message="No key provided"), 400
+            key = request.form["query"]
+
+            if "value" not in request.form.keys():
+                log_bad_request(self._get_request_ip(), request.path, "No value provided")
+                return api_error(message="No value provided"), 400
+            value = request.form["query"]
+            if get_config().set_guess_type(key, value):
+                get_config().save()
+                log_access_info(self._get_request_ip(), request.path, "Modified config: " + key + " = " + value, user_id)
+                return api_response(), 200
+            return api_error(message="Failed to set value"), 400
 
         @self.route("/api/sql", methods=["POST"])
         @check_auth(2)
@@ -203,3 +260,5 @@ class AppServer(Flask):
                         rv.append(e)
                 r2.append(rv)
             return api_response(data=r2), 200
+
+

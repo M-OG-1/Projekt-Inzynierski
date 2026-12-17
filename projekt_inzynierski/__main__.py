@@ -1,19 +1,20 @@
-from .core.config import config_instance
+from .core.config import get_config
 from .core.server import AppServer
 from .modules.firewall.api import register_firewall_api
-from .core.database import DatabaseAccess
-from .core.util import check_password, new_user
 
-server = AppServer("projekt", ".")
+import os
+
+# TODO:
+#  - Przetestować odzyskiwanie ip z za proxy
+#  - Parametry wywołania
+
+server = AppServer("projekt", ".", None)
 register_firewall_api(server)
 
-server.run(host=config_instance["bind_address"], ssl_context=("cert.pem", "key.pem"))
 
+if "DEVEL" in os.environ.keys():
+    server.devel_start()
+else:
+    import waitress
+    waitress.serve(server, host=get_config()["bind_address"], port=get_config()["port"])
 
-# db = DatabaseAccess("test.db")
-# new_user("test", "helllooo", 0, db)
-# print(check_password("test", "helllooo", db))
-#
-#
-# db.commit()
-# db.close()

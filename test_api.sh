@@ -16,12 +16,12 @@ post_endpoint() {
   output="$(curl -s --insecure $endpoint -d "$data" -b "$COOKIE_JAR" -c "$COOKIE_JAR")"
 
   if [ "$output" = "$expected_result" ]; then
-    echo PASSED
+    echo PASSED "\t$endpoint" "$data"
+#    echo "\t$output == $expected_result"
+
     passed_counter=$(expr $passed_counter + 1)
   else
-    echo "FAILED:"
-    echo "\t$endpoint"
-
+    echo FAILED "\t$endpoint" "$data"
     echo "\t$output != $expected_result"
     failed_counter=$(expr $failed_counter + 1)
   fi;
@@ -36,12 +36,12 @@ get_endpoint() {
   output="$(curl -s --insecure $endpoint -b "$COOKIE_JAR" -c "$COOKIE_JAR")"
 
   if [ "$output" = "$expected_result" ]; then
-    echo PASSED
+    echo PASSED "\t$endpoint"
+#    echo "\t$output == $expected_result"
+
     passed_counter=$(expr $passed_counter + 1)
   else
-    echo "FAILED:"
-    echo "\t$endpoint"
-
+    echo FAILED "\t$endpoint"
     echo "\t$output != $expected_result"
     failed_counter=$(expr $failed_counter + 1)
   fi;
@@ -68,7 +68,7 @@ post_endpoint "/api/register" "login=$LOGIN&password=$PASSWORD" '{"api_status":"
 post_endpoint "/api/login" "login=$LOGIN&password=$PASSWORD" '{"api_status":"OK","data":{},"message":"Logged in successfully, cookie set"}'
 
 EXAMPLE_3="$LOGIN"_example3
-get_endpoint "/api/own_module_progress" '{"api_status":"FAILED","data":{}}'
+get_endpoint "/api/own_module_progress" '{"api_status":"OK","data":{}}'
 
 post_endpoint "/api/sql" "query=SELECT * FROM Users;" '{"api_status":"FAILED","data":{},"message":"Unauthorized"}'
 

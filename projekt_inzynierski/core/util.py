@@ -37,7 +37,7 @@ from typing import Any
 
 from flask import jsonify, Response
 
-from projekt_inzynierski.core.config import config_instance
+from projekt_inzynierski.core.config import get_config
 from projekt_inzynierski.core.database import DatabaseAccess
 
 def hash_password(password: bytes, hash_salt: bytes) -> bytes:
@@ -69,7 +69,7 @@ def generate_token(login: str, db: DatabaseAccess) -> bytes | NoneType:
     if not user_id:
         return None
     token = os.urandom(32)
-    stamp = int(time.time()) + config_instance["token_duration"]
+    stamp = int(time.time()) + get_config()["token_duration"]
 
     if db.put_token_raw(user_id, token, stamp):
         return base64.encodebytes(token)
@@ -85,7 +85,7 @@ def user_id_by_token_refresh(token: bytes, db: DatabaseAccess) -> int | NoneType
     user_id, expiration = db.get_user_and_expiration(token)
     if not user_id or not expiration or expiration <= int(time.time()):
         return None
-    db.put_token(user_id, token, int(time.time()) + config_instance["token_duration"])
+    db.put_token(user_id, token, int(time.time()) + get_config()["token_duration"])
     return user_id
 
 def user_info(user_id: int, db: DatabaseAccess) -> dict | NoneType:
