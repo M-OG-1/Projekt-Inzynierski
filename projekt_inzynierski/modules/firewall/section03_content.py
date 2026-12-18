@@ -51,7 +51,7 @@ SECTION_03_LESSONS = {
             {
                 'heading': 'Kolejność sprawdzania i pierwszy pasujący wpis',
                 'paragraphs': [
-                    'W modelu stosowanym w ćwiczeniach zapora czyta reguły od góry do dołu. Po znalezieniu pierwszej pasującej reguły natychmiast stosuje jej akcję i nie sprawdza następnych. Ten sposób działania nazywa się first match.',
+                    'W tym modelu zapora czyta reguły od góry do dołu. Po znalezieniu pierwszej pasującej reguły natychmiast stosuje jej akcję i nie sprawdza następnych. Ten sposób działania nazywa się first match.',
                     'Reguła szczegółowa może stać się nieskuteczna, gdy ponad nią znajdzie się reguła ogólna obejmująca ten sam ruch. Przykładowo szerokie DENY dla całej sieci pracowników ustawione wyżej niż wyjątek HTTPS uniemożliwi wykorzystanie wyjątku. Odwrócenie kolejności zmienia wynik.',
                     'Nie wszystkie rzeczywiste platformy sieciowe stosują identyczny model, dlatego konfigurację produkcyjną zawsze należy odnosić do dokumentacji danego rozwiązania. W naszej aplikacji kolejność i pierwsze dopasowanie są świadomą, stałą zasadą.'
                 ],
@@ -95,7 +95,7 @@ SECTION_03_LESSONS = {
             {
                 'heading': 'Co robi reguła domyślna?',
                 'paragraphs': [
-                    'Zapora sprawdza reguły po kolei. Jeśli żaden warunek nie pasuje, musi podjąć decyzję końcową. Polityka domyślna DENY oznacza blokadę takiego pakietu, a ALLOW oznacza jego dopuszczenie. Nie jest to dodatkowa dowolnie przesuwana reguła: w symulatorze stosujemy ją dopiero po przeszukaniu całej listy.',
+                    'Zapora sprawdza reguły po kolei. Jeśli żadna reguła nie pasuje, musi podjąć decyzję końcową. Polityka domyślna DENY oznacza blokadę takiego pakietu, a ALLOW oznacza jego dopuszczenie. Nie jest to dodatkowa dowolnie przesuwana reguła: w symulatorze stosujemy ją dopiero po przeszukaniu całej listy.',
                     'Dla polityki default deny definiuje się jawnie wymagane wyjątki ALLOW. Dla default allow konieczne jest wskazanie połączeń blokowanych przez DENY. W wielu środowiskach korzystniejszych pod względem minimalizacji powierzchni ataku jest ograniczanie dostępu według jawnej potrzeby, jednak polityka zależy od roli urządzenia i środowiska.',
                     'Zablokowanie nieznanego ruchu może spowodować niedostępność nowej usługi, dopóki administrator nie wprowadzi wyjątku. To świadomy koszt bezpieczeństwa, którym zarządza się poprzez dokumentację wymagań i testy.'
                 ],
@@ -114,7 +114,7 @@ SECTION_03_LESSONS = {
                 'paragraphs': [
                     'Allowlist to podejście, w którym uprawnione działania są jawnie wymieniane, a pozostałe blokowane. Denylist wylicza to, czego zabroniono, pozostawiając inne działania dozwolone. Nie są to dokładnie nazwy pojedynczych akcji, lecz sposoby organizowania polityki dostępu.',
                     'Pamiętaj o czterech wymiarach wyjątku: kto inicjuje ruch, do którego zasobu, po jakim protokole i na którym porcie. Zastąpienie precyzyjnego źródła 10.31.10.0/24 przez 0.0.0.0/0 nie jest jedynie uproszczeniem zapisu: dopuszcza wszystkich możliwych nadawców IPv4 pasujących do pozostałych pól.',
-                    'Analogicznie /24 zamiast /32 po stronie celu może udostępnić usługę na wielu hostach. Reguła ANY może dopasować także protokoły, których nie planowano. W ćwiczeniach oceniane są zarówno wymagane połączenia, jak i nieplanowany dostęp.'
+                    'Analogicznie /24 zamiast /32 po stronie celu może udostępnić usługę na wielu hostach. Reguła ANY może dopasować także protokoły, których nie planowano. Przy przeglądzie polityki sprawdza się zarówno wymagane połączenia, jak i nieplanowany dostęp.'
                 ],
                 'example': {
                     'title': 'Porównaj zasięg dwóch wyjątków',
@@ -146,7 +146,7 @@ SECTION_03_LESSONS = {
             {
                 'heading': 'Konsekwencje zmiany polityki domyślnej',
                 'paragraphs': [
-                    'Zmiana DENY na ALLOW wpływa na wszystkie pakiety, które nie pasują do żadnej reguły. Może otworzyć znacznie więcej usług niż jedna jawna zmiana w liście wyjątków. Z tego powodu w naszych zadaniach polityka symulatora jest z góry ustalona przez scenariusz.',
+                    'Zmiana DENY na ALLOW wpływa na wszystkie pakiety, które nie pasują do żadnej reguły. Może otworzyć znacznie więcej usług niż jedna jawna zmiana w liście wyjątków. Aby ocenić wpływ tej zmiany, pozostaw wszystkie jawne reguły bez zmian.',
                     'Na poziomie projektowania polityki warto dokumentować uzasadnienie każdego wyjątku oraz sprawdzać go po zmianach. To przygotowuje do kolejnych sekcji, w których zajmiemy się bardziej złożoną kolejnością reguł i segmentacją sieci.'
                 ],
                 'note': 'Nie należy utożsamiać zapory z ochroną przed wszystkimi zagrożeniami: poprawna polityka nie zastępuje aktualizacji, bezpiecznej konfiguracji usług ani kontroli uprawnień w aplikacji.'
@@ -175,7 +175,7 @@ SECTION_03_LESSONS = {
                 'paragraphs': [
                     'Zapora bezstanowa (stateless packet filter) ocenia pojedynczy pakiet na podstawie pól i kolejności reguł. Nie przechowuje informacji, że dany klient wcześniej nawiązał połączenie. Dwa pakiety należące do tej samej sesji mogą zatem zostać ocenione osobno.',
                     'Przykładowo reguła dopuszczająca pakiety z sieci pracowników do serwera WWW na TCP/443 dotyczy kierunku żądania. Pakiet odpowiedzi serwera ma zamienione adresy źródłowy i docelowy. W typowej komunikacji TCP jego port docelowy jest portem efemerycznym klienta, a nie portem 443 serwera.',
-                    'W naszym symulatorze nie ma portu źródłowego, flag TCP ani automatycznego tworzenia reguł powrotnych. Oznacza to, że symulujemy wyłącznie decyzję nad podanym pakietem; nie można na tej podstawie wywnioskować, że całe połączenie działa dwukierunkowo.'
+                    'W podstawowym modelu bezstanowym nie ma portu źródłowego, flag TCP ani automatycznego tworzenia reguł powrotnych. Oznacza to, że symulujemy wyłącznie decyzję nad podanym pakietem; nie można na tej podstawie wywnioskować, że całe połączenie działa dwukierunkowo.'
                 ],
                 'example': {
                     'title': 'Jeden ruch, dwa kierunki',
@@ -210,7 +210,7 @@ SECTION_03_LESSONS = {
                 'paragraphs': [
                     'Stan połączenia i rozpoznawanie protokołu aplikacji to dwie różne funkcje. Zapora stanowa może znać kierunek i kontekst przepływu, ale samo to nie gwarantuje rozpoznania HTTP, DNS ani złośliwej zawartości transmisji.',
                     'Niektóre nowoczesne urządzenia mają dodatkowe funkcje kontroli aplikacji, filtrowania URL, inspekcji TLS czy zapobiegania włamaniom. Nie można jednak zakładać, że każda zapora oferuje takie możliwości. W tym projekcie nie realizujemy ich w symulatorze.',
-                    'Dlatego zadania rozróżniają trzy pojęcia: „port typowo wykorzystywany przez usługę”, „reguła dopuszczająca pakiet” i „aplikacja, której komunikacja rzeczywiście się powiodła”. Te pojęcia nie są równoważne.'
+                    'Dlatego warto rozróżnić trzy pojęcia: „port typowo wykorzystywany przez usługę”, „reguła dopuszczająca pakiet” i „aplikacja, której komunikacja rzeczywiście się powiodła”. Te pojęcia nie są równoważne.'
                 ]
             },
             {
@@ -218,7 +218,7 @@ SECTION_03_LESSONS = {
                 'paragraphs': [
                     'Najpierw ustal, który host inicjuje połączenie i jaki jest kierunek odpowiedzi. Następnie sprawdź protokół, port usługi oraz zakres adresów. W modelu bezstanowym rozpatrz osobno pakiet w obu kierunkach; w rzeczywistym systemie stanowym sprawdź również wpisy conntrack, polityki dla połączeń nowych i ustanowionych oraz logi.',
                     'Jeżeli połączenie nie działa, nie rozpoczynaj od dodania reguły ALLOW dla wszystkich źródeł i portów. Taka zmiana może maskować błąd, jednocześnie zwiększając powierzchnię ataku. Lepiej przygotować test pozytywny oraz kilka testów negatywnych i dopiero wtedy zmodyfikować wąski wyjątek.',
-                    'W kolejnej sekcji wykorzystasz już praktyczny edytor reguł i audyt zachowania całej bezstanowej polityki. Pamiętaj, że raport audytu dotyczy zadeklarowanego modelu IPv4, a nie produkcyjnego bezpieczeństwa urządzeń.'
+                    'Audyt polityki pozwala porównać jej decyzje z wymaganiami. Pamiętaj, że raport audytu dotyczy zadeklarowanego modelu IPv4, a nie produkcyjnego bezpieczeństwa urządzeń.'
                 ],
                 'example': {
                     'title': 'Plan diagnostyczny dla niedziałającej strony',
@@ -235,7 +235,7 @@ SECTION_03_LESSONS = {
             'Zapora bezstanowa ocenia pakiety niezależnie, bez historii połączenia.',
             'Zapora stanowa może wiązać odpowiedzi z istniejącym przepływem.',
             'W odpowiedzi TCP adresy zmieniają role, a port docelowy może być efemeryczny.',
-            'Nasz symulator nie śledzi stanów i nie modeluje pełnego ruchu powrotnego.'
+            'Podstawowy filtr bezstanowy nie śledzi stanów i nie modeluje pełnego ruchu powrotnego.'
         ],
         'references': ['NIST SP 800-41 Rev. 1 — Guidelines on Firewalls and Firewall Policy',
                        'RFC 9293 — Transmission Control Protocol',

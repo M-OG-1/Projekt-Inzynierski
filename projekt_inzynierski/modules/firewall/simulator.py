@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Network
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 
 MAX_RULES = 16

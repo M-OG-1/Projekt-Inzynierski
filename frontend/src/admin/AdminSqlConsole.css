@@ -1,0 +1,95 @@
+.admin-sql {
+    min-width: 0;
+    color: #172033;
+}
+
+.admin-sql-help,
+.admin-sql details {
+    font-size: 0.875rem;
+}
+
+.admin-sql details {
+    margin-bottom: 20px;
+}
+
+.admin-sql summary {
+    cursor: pointer;
+    color: #17345d;
+}
+
+.admin-sql form {
+    display: grid;
+    gap: 8px;
+}
+
+.admin-sql label {
+    font-weight: 650;
+}
+
+.admin-sql textarea {
+    width: 100%;
+    padding: 12px;
+    resize: vertical;
+    border: 1px solid #bacadd;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: inherit;
+    font: 0.9rem/1.5 Consolas, monospace;
+}
+
+.admin-sql :focus-visible {
+    outline: 2px solid #285985;
+    outline-offset: 3px;
+}
+
+.admin-sql-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.admin-page .admin-sql-submit {
+    background: #245580;
+    border-color: #245580;
+    color: #fff;
+}
+
+.admin-page .admin-sql-submit:hover {
+    background: #1b4367;
+}
+
+.admin-sql button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.admin-section .admin-sql-error {
+    color: #991b1b;
+}
+
+.admin-sql-results {
+    max-height: 360px;
+    overflow: auto;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+}
+
+.admin-sql-results table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.admin-sql-results :is(th, td) {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1e8f0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.admin-sql-results th {
+    position: sticky;
+    top: 0;
+    background: #eef3f8;
+}

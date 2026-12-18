@@ -1,0 +1,55 @@
+AKTUALIZACJA 18.12.2026 — 9 MODULOW, CWICZENIA, CZYTELNOSC
+========================================================
+
+Paczka jest przeznaczona do przeslanego projektu:
+"Projekt-Inzynierski-KOMPLETNY 1 3.zip".
+
+ZAKRES
+- Przywraca 30 ocenianych cwiczen (12 nowych + 18 dotychczasowych),
+  lacznie z zadaniami w modulach 01–09.
+- Dodaje wspolny panel cwiczen, powiazania z teoria i wyniki oceniane przez Python.
+- Pokazuje liste cwiczen takze w panelu administratora.
+- Poprawia czytelnosc tekstu i opcji w ciemnym motywie.
+- Dopisuje informacje o lokalnych zaliczeniach w dashboardzie.
+- Zachowuje nowy learningPath.js, nawigacje, widoki lekcji, symulator i baze.
+
+UWAGA
+- Dane o zaliczeniach sa zapisywane lokalnie w przegladarce. Trwaly zapis
+  ocen na koncie w SQLite nadal wymaga integracji z backendem zespolu.
+- folder projekt_inzynierski/modules/firewall ma 6 sekcji s01–s06, bo
+  to wewnetrzny podprogram Firewall, a nie licznik 9 modulow platformy.
+
+INSTALACJA (Git Bash, Windows)
+1. Pobierz ZIP do folderu Pobrane/Downloads.
+2. Zatrzymaj backend i frontend w ich terminalach (Ctrl+C).
+3. Przejdz do katalogu z plikami frontend i local_firewall_server.py:
+
+   cd "$HOME/Desktop/Projekt-Inzynierski-KOMPLETNY 1/Projekt-Inzynierski-main"
+
+4. Zrob kopie tych katalogow:
+
+   mkdir -p "$HOME/Desktop/KOPIA_18_12_PRZED_POPRAWKA"
+   cp -r frontend/src "$HOME/Desktop/KOPIA_18_12_PRZED_POPRAWKA/frontend_src"
+   cp -r projekt_inzynierski/modules/security_training "$HOME/Desktop/KOPIA_18_12_PRZED_POPRAWKA/security_training"
+
+5. Wgraj ZIP:
+
+   python -m zipfile -e "$HOME/Downloads/AKTUALIZACJA_18_12_2026_9_MODULOW_I_CZYTELNOSC.zip" .
+
+6. Backend w pierwszym terminalu:
+
+   cd "$HOME/Desktop/Projekt-Inzynierski-KOMPLETNY 1/Projekt-Inzynierski-main"
+   source "$HOME/Desktop/projekt-inzynierski-venv/Scripts/activate"
+   python local_firewall_server.py
+
+7. Frontend w drugim terminalu:
+
+   cd "$HOME/Desktop/Projekt-Inzynierski-KOMPLETNY 1/Projekt-Inzynierski-main/frontend"
+   npm run dev
+
+8. Otworz http://127.0.0.1:3000/home i odswiez Ctrl+Shift+R.
+   Przetestuj cwiczenie w module 01, tekst w ciemnym motywie i /admin.
+
+KONTROLA: 14/14 testow JS, ESLint bez ostrzezen,
+18/18 cwiczen z security_training z pelna punktacja i bez kluczy w API GET.
+Pelny build Vite nalezy sprawdzic na Windows (natywny Rolldown).

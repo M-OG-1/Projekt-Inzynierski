@@ -1,16 +1,7 @@
-# React + Vite
+# Interfejs platformy edukacyjnej
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+W tym katalogu instaluj zależności poleceniem `npm ci`. Potem uruchom `npm run dev`. Vite kieruje zapytania /api do http://127.0.0.1:5000. W badanej wersji zgodny serwer uruchamia się poleceniem `python local_firewall_server.py` z katalogu głównego po aktywacji środowiska Pythona.
 
-Currently, two official plugins are available:
+Punkt wejścia `python -m projekt_inzynierski` tej wersji ma inną konfigurację adresu i TLS. Sprawdź bieżący punkt wejścia po scaleniu zmian backendu. Do testów używaj lokalnej bazy testowej.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+[Mapa modułów i testy](src/modules/README.md)

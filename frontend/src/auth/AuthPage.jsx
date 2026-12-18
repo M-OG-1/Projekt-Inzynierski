@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { readApiResponse } from '../apiResponse.js'
 import AuthSwitch from './AuthSwitch.jsx'
+import AuthLayout from './AuthLayout.jsx'
+import PasswordField from './PasswordField.jsx'
 import RegisterForm from './RegisterForm.jsx'
-import favicon from '../assets/favicon.ico'
 import './Auth.css'
 
 export default function AuthPage() {
@@ -80,44 +81,31 @@ export default function AuthPage() {
 
   if (showRegister) {
     return (
-      <RegisterForm
-        onBack={() => setShowRegister(false)}
-        onSuccess={handleRegisterSuccess}
-      />
+      <AuthLayout title="Załóż konto">
+        <RegisterForm
+          onBack={() => setShowRegister(false)}
+          onSuccess={handleRegisterSuccess}
+        />
+      </AuthLayout>
     )
   }
 
   return (
-    <main className="login-page">
-      <section className="login-card" aria-labelledby="login-title">
-        <img className="auth-logo" src={favicon} alt="" width={64} height={64} />
-        <h1 id="login-title">Zaloguj się</h1>
-
+    <AuthLayout title="Zaloguj się">
         <AuthSwitch
           isRegister={false}
           disabled={isSubmitting}
           onRegister={openRegister}
         />
 
-        {notice && <p role="status">{notice}</p>}
+        {notice && <p className="login-notice" role="status">{notice}</p>}
 
         <form className="login-form" onSubmit={handleLogin}>
-          <label htmlFor="login">Login</label>
-          <input
-            id="login"
-            name="login"
-            autoComplete="username"
-            required
-          />
-
-          <label htmlFor="password">Hasło</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
+          <div className="auth-field">
+            <label htmlFor="login">Login</label>
+            <input id="login" name="login" autoComplete="username" required />
+          </div>
+          <PasswordField id="password" autoComplete="current-password" />
 
           {error && <p className="login-error" role="alert">{error}</p>}
 
@@ -125,7 +113,6 @@ export default function AuthPage() {
             {isSubmitting ? 'Logowanie…' : 'Zaloguj się'}
           </button>
         </form>
-      </section>
-    </main>
+    </AuthLayout>
   )
 }

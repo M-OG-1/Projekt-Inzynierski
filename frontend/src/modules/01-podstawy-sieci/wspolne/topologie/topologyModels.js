@@ -1,0 +1,41 @@
+export const topologies = [
+    {
+        id: 'star', title: 'Gwiazda',
+        description: 'Hosty łączy jeden switch. Awaria kabla odcina jeden host, a awaria switcha całą grupę.',
+        tag: 'Standard LAN', tone: 'lan',
+        nodes: {A: [24, 58], B: [176, 58], C: [100, 19], D: [100, 97], SW: [100, 58]},
+        links: [['A', 'SW'], ['B', 'SW'], ['C', 'SW'], ['D', 'SW']],
+        device: 'SW',
+    },
+    {
+        id: 'bus', title: 'Magistrala',
+        description: 'Hosty dzielą przewód. W klasycznym Ethernecie koncentrycznym terminatory na końcach tłumią odbicia sygnału. Przerwanie przewodu zakłóca sieć, a jednoczesne nadawanie grozi kolizją.',
+        tag: 'Przestarzała', tone: 'legacy',
+        nodes: {A: [36, 22], B: [164, 94], C: [99, 22], M1: [36, 58], M2: [99, 58], M3: [164, 58], M4: [12, 58], M5: [188, 58]},
+        links: [['M4', 'M1'], ['A', 'M1'], ['M1', 'M2'], ['C', 'M2'], ['M2', 'M3'], ['M3', 'B'], ['M3', 'M5']],
+    },
+    {
+        id: 'ring', title: 'Pierścień',
+        description: 'Każdy węzeł łączy się z dwoma sąsiadami. Powstaje zamknięta pętla, którą może przerwać awaria łącza.',
+        tag: 'Token Ring', tone: 'ring',
+        nodes: {A: [64, 23], C: [136, 23], B: [136, 95], D: [64, 95]},
+        links: [['A', 'C'], ['C', 'B'], ['B', 'D'], ['D', 'A']],
+        directed: true,
+    },
+    {
+        id: 'mesh', title: 'Pełna siatka',
+        description: 'Każda para węzłów ma osobne łącze. To daje zapasowe trasy kosztem większej liczby kabli.',
+        tag: 'Redundancja', tone: 'mesh',
+        nodes: {A: [100, 19], B: [165, 52], C: [142, 98], D: [58, 98], E: [35, 52]},
+        links: [['A', 'B'], ['A', 'C'], ['A', 'D'], ['A', 'E'], ['B', 'C'],
+            ['B', 'D'], ['B', 'E'], ['C', 'D'], ['C', 'E'], ['D', 'E']],
+    },
+    {
+        id: 'tree', title: 'Drzewo',
+        description: 'Urządzenia tworzą hierarchię. Awaria łącza nadrzędnego odcina całą gałąź.',
+        tag: 'Hierarchiczna', tone: 'tree',
+        nodes: {A: [29, 99], B: [171, 99], C: [66, 99], D: [134, 99],
+            S1: [100, 17], S2: [49, 56], S3: [151, 56]},
+        links: [['A', 'S2'], ['C', 'S2'], ['S2', 'S1'], ['S1', 'S3'], ['S3', 'B'], ['S3', 'D']],
+    },
+]

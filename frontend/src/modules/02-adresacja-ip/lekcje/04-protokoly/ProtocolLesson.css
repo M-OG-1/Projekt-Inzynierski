@@ -1,0 +1,83 @@
+.protocol-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+}
+
+.protocol-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-inline-start: .22rem solid var(--protocol-card-accent);
+    --protocol-card-accent: var(--protocol-tcp);
+}
+
+.protocol-card[data-transport="UDP"] {
+    --protocol-card-accent: var(--protocol-udp);
+}
+
+.protocol-card h4 {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.protocol-card h4 svg {
+    flex: 0 0 auto;
+    color: var(--protocol-card-accent);
+}
+
+.protocol-card h4 small {
+    margin-inline-start: .3rem;
+    color: var(--protocol-card-accent);
+    font-size: .9rem;
+}
+
+.protocol-card ul {
+    margin-block: .55rem .85rem;
+    padding-inline-start: 1.2rem;
+}
+
+.protocol-card .protocol-examples {
+    margin-top: auto;
+    color: var(--protocol-card-accent);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.protocol-lesson .protocol-theory {
+    margin-top: .8rem;
+}
+
+.protocol-ports {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: .55rem;
+    margin: .8rem 0 0;
+}
+
+.protocol-ports > div {
+    padding: .55rem .7rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .45rem;
+    background: var(--module-panel);
+}
+
+.protocol-ports dt {
+    font-weight: 700;
+    color: var(--protocol-tcp);
+}
+
+.protocol-ports dd {
+    margin: 0;
+}
+
+@container (max-width: 520px) {
+    .protocol-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.protocol-lesson .pl-picker {
+    margin-top: .85rem
+}

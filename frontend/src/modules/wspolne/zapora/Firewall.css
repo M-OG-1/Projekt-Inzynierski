@@ -1,0 +1,15 @@
+.addressing-view .addressing-content.f4-page {
+    container-type:inline-size; color:var(--addressing-text);
+    --edge:var(--addressing-line); --surface:var(--module-raised,#fff);
+    --tint:color-mix(in srgb,var(--coral) 11%,var(--module-panel));
+}
+.addressing-view .f4-page.addressing-content > .addressing-actions button {
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    font:inherit;font-weight:600;font-size:14px;padding:9px 13px;border:1px solid transparent;
+    border-radius:8px;transition:background .16s,border-color .16s;
+    background:var(--coral);color:white
+}
+.addressing-view.addressing-dark .f4-page.addressing-content > .addressing-actions button {color:#201113}
+.addressing-view .f4-page.addressing-content > .addressing-actions button:hover {background:var(--tint);border-color:var(--coral);color:var(--coral)}
+.f4-page :focus-visible {outline:3px solid var(--coral);outline-offset:3px}
+.f4-page progress {accent-color:var(--coral);width:min(100%,340px);height:9px}

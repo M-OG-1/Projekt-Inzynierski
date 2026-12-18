@@ -1,0 +1,28 @@
+.ring-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ring-links ~ .topology-node .topology-node-label {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.topology-node[data-ring-side="left"] .topology-node-label { right: 110%; }
+
+.topology-node[data-ring-side="right"] .topology-node-label { left: 110%; }
+
+.ring-mail {
+    transform: rotate(calc(var(--angle) + 45deg)) translateX(var(--radius)) rotate(calc(-45deg - var(--angle)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ring-mail { animation: ring-flight .55s ease-out both; }
+}
+
+@keyframes ring-flight {
+    from { transform: rotate(calc(var(--angle) + 12deg)) translateX(var(--radius)) rotate(calc(-12deg - var(--angle))); }
+    to { transform: rotate(calc(var(--angle) + 60deg)) translateX(var(--radius)) rotate(calc(-60deg - var(--angle))); }
+}

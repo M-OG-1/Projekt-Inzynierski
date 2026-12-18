@@ -1,0 +1,415 @@
+.protocol-lesson {
+    display: grid;
+    gap: 1.65rem;
+    color: var(--addressing-text);
+    container-type: inline-size;
+    line-height: 1.6;
+    --protocol-surface: var(--module-raised, #fff);
+    --protocol-tcp: #075985;
+    --protocol-udp: #6b21a8;
+    --protocol-active: #ddf3ff;
+}
+
+.addressing-dark .protocol-lesson {
+    --protocol-tcp: #79d4ff;
+    --protocol-udp: #d7aeff;
+    --protocol-active: #173c55;
+}
+
+.protocol-lesson h3, .protocol-lesson h4, .protocol-lesson p {
+    margin: 0;
+}
+
+.protocol-lesson h3 {
+    margin-bottom: .45rem;
+    font-size: 1.25rem;
+}
+
+.protocol-lesson h4 {
+    font-size: 1.06rem;
+}
+
+.protocol-lesson p {
+    color: var(--addressing-muted);
+}
+
+.protocol-lesson button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.protocol-lesson button:focus-visible {
+    outline: 2px solid var(--protocol-tcp);
+    outline-offset: 3px;
+}
+
+.protocol-lesson button:disabled {
+    opacity: .48;
+    cursor: default;
+}
+
+.protocol-panel {
+    min-width: 0;
+    background: var(--module-panel);
+    border: 1px solid var(--addressing-line);
+    border-radius: .65rem;
+}
+
+.protocol-simulator {
+    margin-top: .8rem;
+}
+
+.protocol-controls button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .35rem;
+    padding: .45rem .6rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .4rem;
+    background: var(--protocol-surface);
+    font-size: .92rem;
+}
+
+.protocol-controls .protocol-next {
+    border-color: var(--protocol-tcp);
+    background: var(--protocol-active);
+}
+
+.protocol-simulation-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: .85rem;
+    padding: .85rem;
+}
+
+.protocol-endpoints {
+    display: flex;
+    gap: .5rem;
+    justify-content: space-between;
+}
+
+.protocol-endpoints div {
+    display: grid;
+    min-width: 0;
+}
+
+.protocol-endpoints div:last-child {
+    justify-items: end;
+    text-align: end;
+}
+
+.protocol-endpoints svg {
+    color: var(--protocol-tcp);
+}
+
+.protocol-detail {
+    padding: .8rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .45rem;
+    background: var(--protocol-surface);
+}
+
+.protocol-detail h4 {
+    margin-bottom: .35rem;
+}
+
+.protocol-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .85rem;
+}
+
+@container (max-width: 650px) {
+    .protocol-simulation-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pl-lab {
+    font-size: 1rem;
+    overflow-wrap: anywhere
+}
+
+.pl-lab .pl-picker {
+    display: grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap: .8rem
+}
+
+.pl-picker button {
+    border: 1px solid var(--addressing-line);
+    border-radius: .6rem;
+    padding: .8rem 1rem;
+    background: var(--module-panel);
+    text-align: left;
+    --tone: #38bdf8;
+    border-top: 3px solid var(--tone)
+}
+
+.pl-picker button:nth-child(2) {
+    --tone: #b589ff
+}
+
+.pl-picker button:nth-child(3) {
+    --tone: #2dd4bf
+}
+
+.pl-picker button:nth-child(4) {
+    --tone: #fbbf24
+}
+
+.pl-picker strong {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: 1.18rem
+}
+
+.pl-picker svg {
+    color: color-mix(in srgb, var(--tone) 75%, var(--addressing-text))
+}
+
+.pl-picker span, .pl-lab small, .pl-foot {
+    color: var(--addressing-muted);
+    font-size: .94rem
+}
+
+.pl-lab button {
+    transition: background .18s, border-color .18s
+}
+
+.pl-lab button:enabled:hover {
+    border-color: var(--protocol-tcp)
+}
+
+.pl-picker button[aria-pressed=true] {
+    border-color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 14%, var(--module-panel))
+}
+
+.pl-head, .pl-foot {
+    padding: 1rem 1.25rem
+}
+
+.pl-head {
+    border-bottom: 1px solid var(--addressing-line)
+}
+
+.pl-foot {
+    border-top: 1px solid var(--addressing-line)
+}
+
+.pl-foot strong {
+    color: var(--addressing-text)
+}
+
+.pl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: .65rem
+}
+
+.pl-row h4 {
+    margin: 0
+}
+
+.pl-lab .protocol-controls {
+    gap: .55rem
+}
+
+.pl-lab .protocol-controls [aria-pressed=true] {
+    background: var(--protocol-active);
+    color: var(--protocol-tcp);
+    border-color: currentColor
+}
+
+.pl-lab .protocol-next {
+    background: var(--protocol-tcp);
+    color: white;
+    border-color: var(--protocol-tcp)
+}
+
+.addressing-dark .pl-lab .protocol-next {
+    color: #091525
+}
+
+.pl-lab .protocol-next:hover {
+    filter: brightness(1.08)
+}
+
+.pl-lab .protocol-detail {
+    padding: 1.15rem;
+    min-width: 0
+}
+
+.pl-lab .protocol-detail code {
+    display: block;
+    background: var(--module-panel);
+    color: var(--protocol-tcp);
+    border-radius: .4rem;
+    padding: .65rem;
+    margin: .6rem 0;
+    font-size: .98rem
+}
+
+.pl-lab progress {
+    width: 40%;
+    height: .45rem;
+    accent-color: var(--addressing-accent)
+}
+
+.pl-stage {
+    padding: .3rem .6rem;
+    min-width: 0
+}
+
+.pl-stage .protocol-endpoints {
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: .95rem
+}
+
+.pl-stage .protocol-endpoints div {
+    justify-items: center
+}
+
+.pl-stage ol {
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+    position: relative
+}
+
+.pl-stage ol:before {
+    content: '';
+    position: absolute;
+    inset: 0 7%;
+    border-inline: 1px dashed var(--addressing-line);
+    pointer-events: none
+}
+
+.pl-stage button {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    padding: .38rem 7% .8rem;
+    font-size: .94rem;
+    background: transparent;
+    color: var(--addressing-muted);
+    border: 1px solid transparent;
+    border-radius: .4rem
+}
+
+.pl-stage [data-past=true] {
+    color: var(--addressing-text)
+}
+
+.pl-stage [aria-current] {
+    background: var(--protocol-active);
+    color: var(--protocol-tcp);
+    font-weight: 650
+}
+
+.pl-stage i {
+    display: block;
+    width: 100%;
+    height: 2px;
+    position: relative;
+    margin-top: .5rem;
+    background: currentColor
+}
+
+.pl-stage i:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg)
+}
+
+.pl-stage [data-way=back] i {
+    transform: scaleX(-1)
+}
+
+.pl-stage [data-way=lost] i {
+    width: 50%;
+    justify-self: start;
+    color: #f87171
+}
+
+.pl-stage [data-way=lost] i:after {
+    content: '×';
+    border: 0;
+    transform: none;
+    top: -1em;
+    right: -.25em;
+    font-size: 1.3rem
+}
+
+.pl-stage [aria-current] i b {
+    position: absolute;
+    left: 45%;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 12px;
+    animation: pl-travel 1.9s ease-in-out infinite
+}
+
+@keyframes pl-travel {
+    from {
+        left: 0
+    }
+    to {
+        left: calc(100% - 10px)
+    }
+}
+
+.pl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+}
+
+@container(max-width:800px) {
+    .pl-lab .protocol-simulation-body {
+        grid-template-columns:minmax(0, 1fr)
+    }
+
+    .pl-lab .pl-picker {
+        grid-template-columns:repeat(2, minmax(0, 1fr))
+    }
+}
+
+@container(max-width:420px) {
+    .pl-picker button, .pl-head, .pl-lab .protocol-simulation-body, .pl-lab .protocol-detail {
+        padding: .6rem
+    }
+
+    .pl-stage .protocol-endpoints small {
+        order: 3;
+        width: 100%;
+        text-align: center
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pl-stage [aria-current] i b {
+        animation: none
+    }
+}

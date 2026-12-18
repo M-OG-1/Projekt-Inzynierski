@@ -8,7 +8,7 @@ SECTION_04_LESSONS = {
         'id': 's04-l01', 'title': 'Budowa reguły', 'estimated_minutes': 30,
         'introduction': (
             'Reguła zapory sieciowej opisuje, jaki ruch ma zostać dopuszczony albo zablokowany. '
-            'W tym laboratorium zbudujemy reguły na podstawie adresów IPv4, protokołu i portu docelowego. '
+            'W tej lekcji zbudujemy reguły na podstawie adresów IPv4, protokołu i portu docelowego. '
             'Nauczysz się określać jak najwęższy zakres ruchu, zamiast otwierać całą podsieć.'
         ),
         'blocks': [
@@ -50,8 +50,8 @@ SECTION_04_LESSONS = {
             {
                 'heading': 'Polityka domyślna',
                 'paragraphs': [
-                    'Polityka domyślna określa wynik, kiedy pakiet nie pasuje do żadnej reguły. Dla DENY każdy nowy wyjątek ALLOW musi być świadomie uzasadniony. Dla ALLOW konieczne stają się precyzyjne reguły blokujące. Oba warianty są wykorzystywane w ćwiczeniach do pokazania różnych konsekwencji błędu.',
-                    'W środowisku testowym polityka domyślna jest ustalona przez scenariusz i nie podlega edycji. Dzięki temu badamy umiejętność tworzenia reguł, a nie możliwość zaliczenia ćwiczenia przez zmianę domyślnej akcji.'
+                    'Polityka domyślna określa wynik, kiedy pakiet nie pasuje do żadnej reguły. Dla DENY każdy nowy wyjątek ALLOW musi być świadomie uzasadniony. Dla ALLOW konieczne stają się precyzyjne reguły blokujące. W obu wariantach błąd w regule może mieć inne konsekwencje.',
+                    'Porównując reguły, pozostaw wybraną politykę domyślną bez zmian. Dzięki temu zobaczysz, które różnice wynikają z samych wpisów.'
                 ]
             }
         ],
@@ -103,12 +103,12 @@ SECTION_04_LESSONS = {
                         'Sprawdź inny serwer: 10.10.5.12 → 10.20.0.20, TCP/443 — DENY.'
                     ]
                 },
-                'note': 'W laboratorium możesz przesuwać reguły przyciskami „W górę” i „W dół”, a następnie przeprowadzić własną próbę pakietu przed wysłaniem rozwiązania.'
+                'note': 'Zamień kolejność dwóch reguł i sprawdź, która z nich decyduje o losie tego samego pakietu HTTPS.'
             },
             {
                 'heading': 'Testowanie konfiguracji po zmianie',
                 'paragraphs': [
-                    'Dobrą praktyką jest zestaw testów regresyjnych: lista połączeń, które po zmianie muszą działać, oraz lista połączeń, które nadal muszą być blokowane. Wynik zaliczenia nie powinien wynikać z zgodności kolejności znaków w regułach, tylko z zachowania dla określonych przepływów.',
+                    'Dobrą praktyką jest zestaw testów regresyjnych: lista połączeń, które po zmianie muszą działać, oraz lista połączeń, które nadal muszą być blokowane. O poprawności polityki decyduje jej zachowanie dla konkretnych przepływów.',
                     'Symulator prezentuje numer pierwszej reguły, która zadecydowała o wyniku. Można tym sposobem odróżnić blokadę świadomą od działania polityki domyślnej.'
                 ]
             }
@@ -132,7 +132,7 @@ SECTION_04_LESSONS = {
             {
                 'heading': 'Macierz dostępu zamiast zgadywania',
                 'paragraphs': [
-                    'Przed konfiguracją wypisz jawnie: kto (źródłowa podsieć), do czego (docelowy serwer), przez jaki protokół i port oraz czy dostęp ma być dopuszczony. Dzięki temu reguły można bezpośrednio powiązać z celem zadania.',
+                    'Przed konfiguracją wypisz jawnie: kto (źródłowa podsieć), do czego (docelowy serwer), przez jaki protokół i port oraz czy dostęp ma być dopuszczony. Dzięki temu reguły można bezpośrednio powiązać z wymaganiem biznesowym.',
                     'Przykład: pracownicy 10.10.10.0/24 powinni używać aplikacji WWW 10.10.100.10 na TCP/443 oraz usługi DNS 10.10.100.53 na UDP/53 i TCP/53. Nie wynika z tego zgoda na HTTP/80, SSH/22 ani dostęp użytkowników z sieci gościnnej.'
                 ],
                 'example': {
@@ -150,7 +150,7 @@ SECTION_04_LESSONS = {
                 'heading': 'Przypadki negatywne i odporność na nadmierne wyjątki',
                 'paragraphs': [
                     'Sama dostępność wymaganego serwera nie wystarczy do pozytywnej oceny. Reguła ALLOW dla całej sieci i dowolnego protokołu może wprawdzie uruchomić usługę WWW, ale jednocześnie otworzyć SSH i połączenia do innych serwerów.',
-                    'W zadaniu zaawansowanym ocenimy niezależne grupy testów: wymagane HTTPS, DNS/UDP i DNS/TCP oraz brak dostępu gości, SSH, innych portów i nieobjętych pozwoleniem serwerów. Testy są reprezentatywnymi próbkami ruchu, nie dowodem bezpieczeństwa wszystkich możliwych pakietów.'
+                    'Porównaj niezależne grupy testów: wymagane HTTPS, DNS/UDP i DNS/TCP oraz brak dostępu gości, SSH, innych portów i nieobjętych pozwoleniem serwerów. Testy są reprezentatywnymi próbkami ruchu, nie dowodem bezpieczeństwa wszystkich możliwych pakietów.'
                 ],
                 'example': {
                     'title': 'Niebezpieczne uproszczenie',
@@ -165,8 +165,8 @@ SECTION_04_LESSONS = {
             {
                 'heading': 'Ocena wyniku i wyjaśnianie błędów',
                 'paragraphs': [
-                    'Kryteria są oceniane na podstawie prób pakietów przeprowadzonych przez niezależny od formularza silnik symulacji. Różne zestawy reguł mogą być poprawne, jeżeli realizują oczekiwane decyzje we wszystkich sprawdzanych kategoriach.',
-                    'Po niezaliczeniu danej kategorii użytkownik otrzyma przykładowy nieprawidłowy przepływ oraz informację, która reguła zadecydowała o nim lub czy zastosowano politykę domyślną. Pozwala to powiązać wynik z konkretnym błędem konfiguracyjnym.'
+                    'Wynik polityki można ocenić na podstawie prób z przykładowymi pakietami. Różne zestawy reguł mogą być poprawne, jeżeli realizują oczekiwane decyzje we wszystkich sprawdzanych kategoriach.',
+                    'Przy rozbieżności ustal, który przepływ odbiega od wymagania i czy zadecydowała reguła, czy polityka domyślna. Pozwala to powiązać wynik z konkretnym błędem konfiguracyjnym.'
                 ]
             }
         ],

@@ -31,7 +31,7 @@ SECTION_06_LESSONS = {
                 'Nie zmieniaj reguły, dopóki nie sprawdzisz, czy dostęp w ogóle był wymagany.'
             ], 'Brak wpisu w logu nie dowodzi, że pakiet nie trafił do zapory; zależy to od ustawień rejestrowania.'),
             _block('Pierwsze dopasowanie i reguły zasłaniające', [
-                'W laboratorium reguły są sprawdzane od góry: wygrywa pierwsze dopasowanie. Jeśli wpis 1 blokuje ruch całej podsieci, późniejszy wyjątek ALLOW dla konkretnego portu może nie zostać osiągnięty. Log należy więc czytać wraz z numerem i kolejnością reguł.',
+                'W przykładzie reguły są sprawdzane od góry: wygrywa pierwsze dopasowanie. Jeśli wpis 1 blokuje ruch całej podsieci, późniejszy wyjątek ALLOW dla konkretnego portu może nie zostać osiągnięty. Log należy więc czytać wraz z numerem i kolejnością reguł.',
                 'Przy diagnostyce nie wystarczy wskazać „jest reguła HTTPS”. Należy sprawdzić, czy przed nią nie występuje szerszy zakaz. Przy brakującym dopasowaniu rozstrzyga natomiast polityka domyślna.'
             ], 'Porównanie dwóch blokad', [
                 'DENY z reguły nr 1: konkretna blokada jest wprost zapisana w polityce.',
@@ -41,7 +41,7 @@ SECTION_06_LESSONS = {
             ], 'Wynik ALLOW nie oznacza, że usługa serwera rzeczywiście odpowiedziała.'),
             _block('Rozróżnienie objawu i przyczyny', [
                 'Komunikat „nie działa HTTPS” opisuje objaw, nie przyczynę. Może odpowiadać blokadzie portu TCP/443, błędnemu adresowi celu, braku trasy, niedostępności usługi, DNS lub problemowi z odpowiedzią. Logi zapory są jednym źródłem dowodów, a nie pełnym obrazem sieci.',
-                'Dobry raport powinien zawierać powtarzalny przykład pakietu, obserwowaną decyzję, oczekiwaną decyzję, wskazanie reguły oraz uzasadnienie. W ćwiczeniu nie wykonujemy rzeczywistych zapytań do serwera; odtwarzamy logiczne decyzje symulatora.'
+                'Dobry raport powinien zawierać powtarzalny przykład pakietu, obserwowaną decyzję, oczekiwaną decyzję, wskazanie reguły oraz uzasadnienie. W tej lekcji nie wykonujemy rzeczywistych zapytań do serwera; odtwarzamy logiczne decyzje symulatora.'
             ], 'Mini-procedura', [
                 'Zapisz źródło, cel, protokół i port zgłoszonej próby.',
                 'Przejdź po regułach w ich obowiązującej kolejności.',
@@ -79,7 +79,7 @@ SECTION_06_LESSONS = {
             ], 'Reguła ACCEPT/ALLOW w modelu nie śledzi sesji; w prawdziwym wdrożeniu trzeba zweryfikować również przepływ odpowiedzi.'),
             _block('Plan naprawczy i dokumentacja', [
                 'Dobra zmiana zaczyna się od hipotezy o przyczynie, następnie proponuje najmniejszą korektę, przewiduje jej rezultat i definiuje testy. Jeśli regresja pokaże nieplanowany dostęp, poprawkę należy wycofać albo zawęzić.',
-                'W opisie incydentu przechowuj reguły przed i po zmianie, datę, właściciela decyzji i wyniki testów. W naszym laboratorium ocenę wykonuje backend na danych formularza, bez zmian w systemowym firewallu.'
+                'W opisie incydentu przechowuj reguły przed i po zmianie, datę, właściciela decyzji i wyniki testów. Decyzje dotyczą fikcyjnych danych i nie zmieniają systemowej zapory.'
             ], 'Lista kontrolna', [
                 'Udokumentuj pierwotną blokadę i pasującą regułę.',
                 'Zmień tylko konieczny zakres lub kolejność.',

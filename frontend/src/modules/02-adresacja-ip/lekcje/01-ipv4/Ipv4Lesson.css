@@ -1,0 +1,353 @@
+.ipv4-lesson {
+    display: grid;
+    gap: 1.5rem;
+    container-type: inline-size;
+    color: var(--addressing-text);
+    line-height: 1.6;
+    --ipv4-raised: var(--module-raised, #fff);
+    --ipv4-network-color: #075985;
+    --ipv4-network-bg: #e0f2fe;
+    --ipv4-host-color: #065f46;
+    --ipv4-host-bg: #d1fae5;
+    --ipv4-warning-color: #854d0e;
+    --ipv4-warning-bg: #fef3c7;
+}
+
+.addressing-dark .ipv4-lesson {
+    --ipv4-network-color: #7dd3fc;
+    --ipv4-network-bg: #153950;
+    --ipv4-host-color: #6ee7b7;
+    --ipv4-host-bg: #133b36;
+    --ipv4-warning-color: #fde68a;
+    --ipv4-warning-bg: #44351e;
+}
+
+.addressing-content .ipv4-lesson h2,
+.ipv4-lesson h3,
+.ipv4-lesson h4 {
+    margin: 0;
+}
+
+.addressing-content .ipv4-lesson h2 {
+    margin-bottom: .65rem;
+    font-size: 1.25rem;
+}
+
+.ipv4-lesson h3 {
+    font-size: 1.1rem;
+}
+
+.ipv4-lesson h4 {
+    margin-bottom: .55rem;
+    font-size: 1rem;
+}
+
+.ipv4-lesson p,
+.ipv4-lesson dt {
+    color: var(--addressing-muted);
+}
+
+.ipv4-lesson p {
+    margin: 0 0 .75rem;
+}
+
+.ipv4-panel {
+    min-width: 0;
+    border: 1px solid var(--addressing-line);
+    border-radius: .55rem;
+    background: var(--module-panel);
+}
+
+.ipv4-classes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ipv4-class {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    border-block-start: 2px solid var(--ipv4-class-accent);
+    --ipv4-class-accent: var(--ipv4-network-color);
+    --ipv4-class-tint: var(--ipv4-network-bg);
+}
+
+.ipv4-class[data-address-class="B"] {
+    --ipv4-class-accent: var(--ipv4-warning-color);
+    --ipv4-class-tint: var(--ipv4-warning-bg);
+}
+
+.ipv4-class[data-address-class="C"] {
+    --ipv4-class-accent: var(--ipv4-host-color);
+    --ipv4-class-tint: var(--ipv4-host-bg);
+}
+
+.addressing-content .ipv4-lesson .ipv4-class h3 {
+    color: var(--ipv4-class-accent);
+}
+
+.ipv4-lesson dl, .ipv4-lesson dd {
+    margin: 0;
+}
+
+.ipv4-class dl {
+    width: 100%;
+    margin: .55rem 0 .8rem;
+}
+
+.ipv4-class dl div {
+    padding: .38rem 0;
+    border-bottom: 1px solid var(--addressing-line);
+}
+
+.ipv4-lesson dt {
+    font-size: .9rem;
+}
+
+.ipv4-lesson code {
+    overflow-wrap: anywhere;
+}
+
+.ipv4-badge, .ipv4-legend span {
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    font-size: .92rem;
+}
+
+.ipv4-badge {
+    margin-top: auto;
+    color: var(--ipv4-class-accent);
+    background: var(--ipv4-class-tint);
+}
+
+.ipv4-host {
+    color: var(--ipv4-host-color);
+    background: var(--ipv4-host-bg);
+}
+
+.ipv4-network {
+    color: var(--ipv4-network-color);
+    background: var(--ipv4-network-bg);
+}
+
+.ipv4-explorer-title {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--addressing-line);
+}
+
+.ipv4-explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 30fr) minmax(0, 45fr) minmax(0, 25fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.ipv4-controls label {
+    display: block;
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.ipv4-controls input {
+    display: block;
+    width: 100%;
+    margin: .35rem 0;
+}
+
+.ipv4-controls input[type="text"] {
+    box-sizing: border-box;
+    padding: .5rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .35rem;
+    background: var(--ipv4-raised);
+    color: inherit;
+    font: inherit;
+}
+
+.ipv4-controls input[type="range"] {
+    appearance: none;
+    height: .45rem;
+    margin-block: .8rem .35rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--ipv4-network-color) var(--ipv4-range-fill), var(--addressing-line) var(--ipv4-range-fill));
+    cursor: pointer;
+}
+
+.ipv4-controls input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--ipv4-network-color);
+    border-radius: 50%;
+    background: var(--module-panel);
+}
+
+.ipv4-controls input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--ipv4-network-color);
+    border-radius: 50%;
+    background: var(--module-panel);
+}
+
+.ipv4-controls input:focus-visible {
+    outline: 2px solid var(--ipv4-network-color);
+    outline-offset: 3px;
+}
+
+.ipv4-controls input[aria-invalid="true"] {
+    border-color: var(--module-error, #b91c1c);
+}
+
+.ipv4-controls .ipv4-invalid {
+    color: var(--module-error, #b91c1c);
+}
+
+.ipv4-range-labels {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ipv4-controls p, .ipv4-range-labels {
+    font-size: .9rem;
+}
+
+.ipv4-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin-bottom: .55rem;
+}
+
+.ipv4-octets {
+    display: grid;
+    gap: .3rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ipv4-octets li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: .35rem;
+    font-size: .9rem;
+}
+
+.ipv4-bits {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: .18rem;
+}
+
+.ipv4-bits > span {
+    padding: .2rem 0;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    text-align: center;
+    font-family: monospace;
+    font-weight: 700;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.ipv4-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+}
+
+.ipv4-results div {
+    min-width: 0;
+    padding: .5rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .35rem;
+    background: var(--ipv4-raised);
+}
+
+.ipv4-results dd {
+    font-weight: 700;
+}
+
+@container (790px < width < 1040px) {
+    .ipv4-results {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 790px) {
+    .ipv4-explorer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ipv4-explorer > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (max-width: 330px) {
+    .ipv4-octets li {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ipv4-bits > span {
+        transition: none;
+    }
+}
+
+@container (max-width: 560px) {
+    .ipv4-classes, .ipv4-explorer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.ipv4-mask-guide {
+    padding: 1rem;
+    border-top: 1px solid var(--addressing-line);
+}
+
+.ipv4-mask-guide p:last-child {
+    margin-bottom: 0;
+}
+
+.ipv4-mask-octets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .55rem;
+    margin-bottom: .85rem;
+}
+
+.ipv4-mask-octets > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .55rem .2rem;
+    border-radius: .45rem;
+    background: var(--ipv4-raised);
+}
+
+.ipv4-mask-octets code {
+    white-space: nowrap;
+    font-size: .96rem;
+}
+
+.ipv4-calculation {
+    margin: 0;
+    padding: 1rem 1rem 1rem 2.4rem;
+}
+
+.ipv4-calculation li + li {
+    margin-top: .6rem;
+}
+
+.ipv4-calculation li::marker {
+    color: var(--addressing-accent);
+    font-weight: 700;
+}

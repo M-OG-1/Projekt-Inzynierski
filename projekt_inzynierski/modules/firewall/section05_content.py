@@ -23,8 +23,8 @@ SECTION_05_LESSONS = {
         [
             _block('Strefa jako granica zaufania', [
                 'Strefa to zbiór urządzeń o podobnych wymaganiach bezpieczeństwa i dostępu. Typowe grupy obejmują komputery pracowników, administrację, gości, serwery wewnętrzne, systemy zarządzania i usługi udostępniane na zewnątrz. Podział powinien wynikać z rzeczywistych przepływów aplikacji, nie wyłącznie z topologii kabli.',
-                'W naszej firmie laboratoryjnej sieci 10.55.10.0/24, 10.55.20.0/24 i 10.55.30.0/24 odpowiadają kolejno pracownikom, administratorom i gościom. Serwery umieszczono w 10.55.50.0/24. Odrębne adresy pozwalają formułować reguły, ale sam adres nie dowodzi tożsamości użytkownika; w produkcji wymagane są dalsze kontrole.'
-            ], 'Mapa stref w laboratorium', [
+                'W przykładowej firmie sieci 10.55.10.0/24, 10.55.20.0/24 i 10.55.30.0/24 odpowiadają kolejno pracownikom, administratorom i gościom. Serwery umieszczono w 10.55.50.0/24. Odrębne adresy pozwalają formułować reguły, ale sam adres nie dowodzi tożsamości użytkownika; w produkcji wymagane są dalsze kontrole.'
+            ], 'Mapa stref w przykładzie', [
                 'Pracownicy 10.55.10.0/24 potrzebują HTTPS na konkretnym serwerze.',
                 'Administratorzy 10.55.20.0/24 potrzebują SSH do serwera zarządzania.',
                 'Goście 10.55.30.0/24 nie mogą łączyć się z podsiecią administracyjną.',
@@ -41,7 +41,7 @@ SECTION_05_LESSONS = {
             ], 'W symulatorze nie istnieje pojęcie uwierzytelnionego użytkownika: role reprezentują wyłącznie zadane sieci IP.'),
             _block('Ruch między strefami a ruch lokalny', [
                 'Nie każdy pakiet przechodzi przez tę samą zaporę. Jeśli dwaj klienci rozmawiają w tej samej podsieci warstwy drugiej, filtr na routerze między strefami może w ogóle nie zobaczyć ruchu. Dlatego segmentacja musi być zaprojektowana wspólnie z trasami, VLAN i lokalnymi zaporami hostów.',
-                'Nawet jeśli symulator zwróci ALLOW, rzeczywiste połączenie wymaga działającej trasy, odpowiedzi serwera i poprawnego stanu połączenia. Nasze laboratorium świadomie sprawdza jedynie bezstanowe reguły IPv4.'
+                'Nawet jeśli symulator zwróci ALLOW, rzeczywiste połączenie wymaga działającej trasy, odpowiedzi serwera i poprawnego stanu połączenia. Ten model świadomie sprawdza jedynie bezstanowe reguły IPv4.'
             ], 'Pułapka „wszystkie hosty w serwerowni”', [
                 'Reguła ALLOW do 10.55.50.0/24 obejmuje również inne maszyny.',
                 'Może to przypadkowo otworzyć serwer zarządzania lub bazę danych.',
@@ -67,10 +67,10 @@ SECTION_05_LESSONS = {
                 'Gość → 10.55.50.10 TCP/443: wewnętrzna usługa, która ma pozostać niedostępna.',
                 'Wspólny numer portu nie oznacza równych uprawnień.',
                 'Ograniczenie celu do /32 pomaga uniknąć otwarcia innych hostów.'
-            ], 'Publiczny adres nie jest konieczny do wykonania tego ćwiczenia: wykorzystujemy adresy prywatne i wyłącznie modelowe pakiety.'),
+            ], 'Publiczny adres nie jest konieczny w tym przykładzie: wykorzystujemy adresy prywatne i wyłącznie modelowe pakiety.'),
             _block('Sieć gościnna nie oznacza „internetu bez kontroli”', [
                 'Goście często potrzebują dostępu do wybranych usług publicznych, ale nie do paneli zarządzania, drukarek, baz danych czy komputera administratora. Zakaz ruchu goście → administracja może być pojedynczą regułą DENY w polityce domyślnej ALLOW, lecz w rzeczywistych wdrożeniach preferuje się świadomie zaprojektowaną listę dozwolonych kierunków.',
-                'Trzeba uważać na zbyt szerokie DENY: reguła blokująca gościom wszystkie hosty 10.55.0.0/16 może niechcący uniemożliwić im korzystanie z publicznego serwera w DMZ. W ćwiczeniu sprawdzimy, czy odcięcie administracji nie usunęło wymaganego dostępu do WWW.'
+                'Trzeba uważać na zbyt szerokie DENY: reguła blokująca gościom wszystkie hosty 10.55.0.0/16 może niechcący uniemożliwić im korzystanie z publicznego serwera w DMZ. W tej lekcji sprawdzimy, czy odcięcie administracji nie usunęło wymaganego dostępu do WWW.'
             ], 'Ograniczenie dostępu gości', [
                 'Strefa gości: 10.55.30.0/24.',
                 'Strefa administratorów: 10.55.20.0/24.',
@@ -85,7 +85,7 @@ SECTION_05_LESSONS = {
                 'Cel: serwer zarządzania 10.55.50.20/32.',
                 'Protokół i port: TCP/22.',
                 'W polityce domyślnej DENY żadna inna strefa nie uzyskuje tego dostępu.'
-            ], 'Izolację sieci gości należy weryfikować również dla IPv6, jeśli istnieje w produkcji; ćwiczenia obejmują tylko IPv4.')
+            ], 'Izolację sieci gości należy weryfikować również dla IPv6, jeśli istnieje w produkcji; przykłady obejmują tylko IPv4.')
         ],
         ['DMZ pozwala wyodrębnić usługi udostępniane mniej zaufanym podmiotom.',
          'Ruch gości do DMZ nie implikuje dostępu do sieci administracyjnej.',
@@ -108,16 +108,16 @@ SECTION_05_LESSONS = {
             ], 'Macierz opisuje zamierzony ruch; nie jest to dowód, że realna sieć ma sprawną trasę lub działającą usługę.'),
             _block('Projektowanie polityki domyślnej DENY', [
                 'Dla opisanej macierzy można przyjąć politykę domyślną DENY i dodać tylko wymagane reguły ALLOW. Zapora sprawdza wpisy kolejno; w tym scenariuszu niezależne, wąskie wyjątki nie muszą przesłaniać się nawzajem.',
-                'Nie należy dopuszczać całej sieci 10.55.50.0/24 tylko dlatego, że wymagany jest jeden serwer. Dla każdej usługi warto weryfikować zasięg źródła, celu, protokołu i portu. W laboratoryjnym symulatorze nie analizujemy rzeczywistego stanu sesji ani routingu.'
+                'Nie należy dopuszczać całej sieci 10.55.50.0/24 tylko dlatego, że wymagany jest jeden serwer. Dla każdej usługi warto weryfikować zasięg źródła, celu, protokołu i portu. W symulatorze nie analizujemy rzeczywistego stanu sesji ani routingu.'
             ], 'Cztery niezbędne wyjątki', [
                 'HTTPS pracowników do 10.55.50.10/32.',
                 'DNS/UDP pracowników do 10.55.50.53/32.',
                 'SSH administratorów do 10.55.50.20/32.',
                 'HTTPS gości do 10.55.60.10/32 w DMZ.'
-            ], 'Dostęp DNS/TCP bywa również wymagany w realnym środowisku; w laboratorium używamy jawnie ograniczonego zestawu czterech przepływów.'),
+            ], 'Dostęp DNS/TCP bywa również wymagany w realnym środowisku; w przykładzie używamy jawnie ograniczonego zestawu czterech przepływów.'),
             _block('Testy pozytywne, negatywne i graniczne', [
                 'Test pozytywny sprawdza, czy wymagana usługa działa. Test negatywny odpowiada na pytanie, czy ruch niedozwolony nadal jest blokowany. Test graniczny próbuje adresów na początku i końcu podsieci, innych portów oraz hostów sąsiednich.',
-                'Zabezpieczenie przed nadmiernie szerokim wyjątkiem wymaga analizy semantyki CIDR, a nie wyłącznie kilku wybranych adresów. W zadaniu końcowym użyjemy zarówno pakietów testowych, jak i walidacji dokładnych zakresów, aby odróżnić poprawny wyjątek od niebezpiecznego skrótu.'
+                'Zabezpieczenie przed nadmiernie szerokim wyjątkiem wymaga analizy semantyki CIDR, a nie wyłącznie kilku wybranych adresów. W analizie wykorzystujemy zarówno pakietów testowych, jak i walidacji dokładnych zakresów, aby odróżnić poprawny wyjątek od niebezpiecznego skrótu.'
             ], 'Przykłady regresji', [
                 'Po otwarciu DNS/UDP upewnij się, że nie otworzono DNS dla gości.',
                 'Po udostępnieniu DMZ sprawdź blokadę wewnętrznego WWW.',

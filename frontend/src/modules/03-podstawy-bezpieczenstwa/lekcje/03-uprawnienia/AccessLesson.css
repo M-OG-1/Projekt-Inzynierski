@@ -1,0 +1,304 @@
+.ac33 {
+    --edge: var(--addressing-line);
+    --card: var(--module-panel);
+    --accent: var(--nt-color);
+    --yes: #07694e;
+    --no: #ab263c;
+    --muted: var(--addressing-muted);
+    container-type: inline-size;
+    font-size: clamp(15px, 1vw, 17px);
+    line-height: 1.5;
+    margin-bottom: 16px
+}
+
+.addressing-dark .ac33 {
+    --card: #152336;
+    --edge: #34485f;
+    --yes: #83edb1;
+    --no: #ff94a0
+}
+
+.ac33 * {
+    box-sizing: border-box;
+    min-width: 0
+}
+
+.ac33 svg {
+    flex: none
+}
+
+.ac33 button, .ac33 section, .ac33 aside {
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 12px
+}
+
+.addressing-content .ac33 button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.4;
+    padding: 9px 13px;
+    transition: background .16s, border-color .16s
+}
+
+.ac33 button:hover {
+    border-color: var(--accent)
+}
+
+.ac33 .ac-stages {
+    display: grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap: 14px
+}
+
+.ac33 .ac-stages button {
+    text-align: left;
+    padding: 16px;
+    gap: 12px
+}
+
+.ac33 .ac-stages button > svg:first-child {
+    color: var(--accent);
+    width: 30px;
+    height: 30px
+}
+
+.ac-stages svg:last-child {
+    margin-left: auto;
+    color: var(--muted)
+}
+
+.ac33 .ac-stages [aria-pressed=true], .ac33 aside {
+    background: var(--nt-tint);
+    border-color: var(--accent)
+}
+
+.ac33 small {
+    display: block;
+    color: var(--muted);
+    font-size: .92em
+}
+
+.ac33 .ac-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0 12px;
+    flex-wrap: wrap
+}
+
+.addressing-content .ac33 h3 {
+    margin: 0;
+    font-size: 1.32em
+}
+
+.ac33 h4, .ac33 aside {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.ac33 h4 {
+    font-size: 1.14em;
+    margin: 0
+}
+
+.ac33 h4 svg, .ac33 aside strong, .ac33 aside svg {
+    color: var(--accent)
+}
+
+.ac-layout {
+    display: grid;
+    grid-template-columns:42fr 58fr;
+    gap: 16px
+}
+
+.ac33 section, .ac33 aside {
+    padding: clamp(14px, 1.55cqw, 26px)
+}
+
+.ac-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px
+}
+
+.ac-choices {
+    margin-top: 7px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.ac33 .ac-choices button {
+    justify-content: center;
+    flex: 1 1 112px;
+    padding: 8px;
+    overflow-wrap: anywhere;
+    border-radius: 8px
+}
+
+.ac33 .ac-choices [aria-pressed=true] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-weight: 650
+}
+
+.addressing-dark .ac33 .ac-choices [aria-pressed=true] {
+    color: #261407
+}
+
+.ac-rule, .ac-result, .ac33 [data-tone] {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.ac-rule {
+    border-bottom: 1px solid var(--edge);
+    padding: 10px 0
+}
+
+.ac33 [data-tone=yes] {
+    --tone: var(--yes)
+}
+
+.ac33 [data-tone=no] {
+    --tone: var(--no)
+}
+
+.ac33 [data-tone=muted] {
+    --tone: var(--muted)
+}
+
+.ac33 [data-tone] {
+    color: var(--tone);
+    border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+    background: color-mix(in srgb, var(--tone) 9%, transparent);
+    border-radius: 7px
+}
+
+.ac33 b[data-tone] {
+    margin-left: auto;
+    font-size: .9em;
+    gap: 5px;
+    padding: 3px 9px;
+    white-space: nowrap;
+    flex: none
+}
+
+.ac-result {
+    padding: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap
+}
+
+.ac-result span {
+    color: var(--addressing-text);
+    flex: 1 1 230px
+}
+
+.ac33 aside {
+    margin-top: 16px;
+    border-left-width: 4px;
+    align-items: flex-start
+}
+
+.addressing-content .ac33 p {
+    margin: 4px 0 0
+}
+
+.ac33 .ac-log ol { list-style: none; margin: 0; padding: 0; }
+.ac33 .ac-log li { border-top: 1px solid var(--edge); margin-top: 14px; padding-top: 14px; }
+.ac33 .ac-log li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ac33 .ac-log li small { margin-top: 4px; }
+.ac33 .ac-rule span, .ac33 .ac-stages span { overflow-wrap: anywhere; }
+
+@container(max-width:1180px) {
+    .ac33 .ac-stages button {
+        padding: 12px;
+        gap: 8px
+    }
+
+    .ac-stages svg:last-child {
+        display: none
+    }
+}
+
+@container(max-width:1000px) {
+    .ac33 .ac-stages {
+        grid-template-columns:1fr 1fr;
+        gap: 8px
+    }
+
+    .ac-layout {
+        grid-template-columns:1fr
+    }
+}
+
+@container(max-width:510px) {
+    .ac33 .ac-stages button {
+        flex-direction: column;
+        text-align: center;
+        padding: 9px 4px;
+        font-size: 13px;
+        overflow-wrap: anywhere
+    }
+
+    .ac33 .ac-stages button > svg:first-child {
+        width: 22px;
+        height: 22px
+    }
+
+    .ac-rule {
+        font-size: 14px;
+        gap: 6px
+    }
+
+    .ac-rule > svg {
+        display: none
+    }
+
+    .ac33 .ac-log b { margin: 0; }
+    .ac33 .ac-choices button { flex-basis: 100%; }
+    .ac33 .ac-rule { flex-wrap: wrap; }
+    .ac33 .ac-rule span { flex: 1 1 120px; }
+}
+
+@container(max-width:360px) {
+    .ac33 .ac-stages { grid-template-columns: minmax(0, 1fr); }
+    .ac33 .ac-stages button { flex-direction: row; text-align: left; padding: 8px; }
+}
+
+.ac33 .ac-models {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    margin-bottom: 24px;
+}
+.ac-models > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin-block: 14px;
+}
+.ac-models article {
+    padding: clamp(14px, 1.55cqw, 26px);
+    border-radius: 12px;
+    border: 1px solid var(--edge);
+    background: var(--card);
+}
+.ac-models article h4, .ac-models article strong { color: var(--accent); }
+.addressing-content .ac-models article p { margin-top: 12px; }
+.addressing-content .ac-models > p {
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+    max-width: var(--lesson-measure);
+}

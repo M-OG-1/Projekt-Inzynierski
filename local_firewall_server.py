@@ -9,11 +9,13 @@ Do not use the Flask development server for production deployments.
 
 from projekt_inzynierski.core.server import AppServer
 from projekt_inzynierski.modules.firewall.api import register_firewall_api
+from projekt_inzynierski.modules.security_training.api import register_security_training_api
 
 
 def create_app(root_path='.'):
     app = AppServer('projekt', root_path)
     register_firewall_api(app)
+    register_security_training_api(app)
     return app
 
 

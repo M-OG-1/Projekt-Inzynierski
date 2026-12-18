@@ -1,0 +1,16 @@
+.addressing-view .nt {
+    margin:24px 0 0;
+    font-size:clamp(16px,1vw,18px);
+    line-height:1.7;
+    --nt-tint:color-mix(in srgb,var(--nt-color) 9%,var(--module-panel));
+    color:var(--addressing-text);
+}
+.nt h3,.nt-links a,.nt-links {display:flex;align-items:center;gap:10px}
+.nt h3 svg {color:var(--nt-color);flex:none}
+.nt :focus-visible {outline:3px solid var(--nt-color,var(--addressing-accent));outline-offset:3px}
+.addressing-content .nt h3 {margin:0 0 8px;font-size:1.15em;color:var(--addressing-text);line-height:1.4}
+.addressing-content .nt p,.addressing-content .nt li {margin:8px 0 0;font:inherit;color:inherit;overflow-wrap:anywhere}
+.nt-links {flex-wrap:wrap}
+.nt-links a {color:var(--nt-color);text-underline-offset:4px;padding-block:4px}
+.addressing-view .nt-page > .addressing-actions.addressing-lesson-actions button {background:var(--nt-action);color:white}
+.addressing-view.addressing-dark .nt-page > .addressing-actions.addressing-lesson-actions button {color:#261407}

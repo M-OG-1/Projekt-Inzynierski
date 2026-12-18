@@ -12,7 +12,7 @@ export default function AuthSwitch({
         disabled={disabled}
         onClick={onLogin}
       >
-        Zaloguj się
+        Logowanie
       </button>
 
       <button
@@ -21,7 +21,7 @@ export default function AuthSwitch({
         disabled={disabled}
         onClick={onRegister}
       >
-        Załóż konto
+        Rejestracja
       </button>
     </div>
   )

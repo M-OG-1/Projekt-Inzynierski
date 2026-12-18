@@ -108,7 +108,7 @@ FIREWALL_CURRICULUM = Curriculum(
                          ("Każdemu testowemu pakietowi przypisano właściwą decyzję.", "Uzasadniono wpływ polityki domyślnej."), 10),
                 exercise("s03-e02", "Minimalny dostęp HTTPS", I, C,
                          "Skonfiguruj dostęp klienta do serwera WWW przy polityce domyślnej DENY.",
-                         ("s03-l01", "s03-l02"),
+                         ("s03-l01", "s03-l02", "s03-l03"),
                          ("Połączenie do wymaganego serwera na TCP/443 jest dozwolone.", "Niepożądane porty pozostają zablokowane."), 20),
                 exercise("s03-e03", "Zaprojektuj politykę minimalnych uprawnień", A, D,
                          "Dla firmy z kilkoma rolami określ, jakie połączenia są niezbędne i powinny być zablokowane.",

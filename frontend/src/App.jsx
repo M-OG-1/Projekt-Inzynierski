@@ -1,4 +1,4 @@
-import AdminDashboard from './dashboard/AdminDashboard.jsx'
+import AdminDashboard from './admin/AdminDashboard.jsx'
 import AuthPage from './auth/AuthPage.jsx'
 import Dashboard from './dashboard/Dashboard.jsx'
 

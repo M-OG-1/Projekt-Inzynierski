@@ -1,0 +1,372 @@
+.f4-page .fi41 {
+    --stroke: color-mix(in srgb, var(--coral) 45%, var(--edge));
+    display: grid;
+    gap: var(--lesson-space);
+    color: var(--addressing-text);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: left
+}
+
+.fi41 * {
+    min-width: 0;
+    box-sizing: border-box
+}
+
+.fi41 :is(h3,h4,p,ul,ol) {
+    margin: 0
+}
+
+.fi41 h3 {
+    font-size: clamp(19px, 1.5vw, 23px);
+    line-height: 1.35
+}
+
+.fi41 h4, .fi41 button, .fi41 .fi-options, .fi41 .fi-tools, .fi41 .fi-fields b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.fi41 h4 {
+    font-size: 17px
+}
+
+.fi41 :is(h4,.fi-end) svg, .fi41 a, .fi41 .fi-rule[data-active=true] b {
+    color: var(--coral)
+}
+
+.fi41 :is(.fi-cards,.fi-fields) {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: 14px
+}
+
+.fi41 .fi-fields {
+    grid-template-columns:repeat(4, 1fr)
+}
+
+.fi41 :is(.fi-box,.fi-cards section,.fi-fields>div,.fi-end,.fi-note) {
+    background: var(--module-panel);
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    padding: clamp(14px, 1.4vw, 23px)
+}
+
+.fi41 .fi-cards section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 2px solid var(--stroke)
+}
+
+.fi41 small {
+    margin-top: auto;
+    align-self: start;
+    color: var(--coral);
+    background: var(--tint);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600
+}
+
+.fi41 :is(.fi-reading,.fi-box,.fi-fields>div,.fi-end) {
+    display: grid;
+    gap: 12px
+}
+
+.fi41 .fi-reading-copy, .fi41 .fi-reading-extra {
+    display: grid;
+    align-content: start;
+    gap: .875rem;
+}
+
+@container lesson (min-width: 62rem) {
+    .fi41 .fi-reading:has(.fi-reading-extra) {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        column-gap: var(--lesson-gutter);
+        align-items: start;
+    }
+}
+
+.fi41 .fi-reading aside {
+    padding: 10px 16px;
+    border-left: 3px solid var(--coral);
+    background: var(--tint);
+    border-radius: 4px
+}
+
+.fi41 .fi-note {
+    padding: 16px 20px
+}
+
+.fi41 .fi-note ol {
+    list-style: decimal;
+    padding-inline-start: 1.5em
+}
+
+.fi41 .fi-note li + li {
+    margin-top: 4px
+}
+
+.fi41 .fi-note code + code {
+    margin-top: 6px
+}
+
+.fi41 .fi-note h4 {
+    font-size: 16px;
+    color: var(--coral);
+    margin: 0 0 8px
+}
+
+.fi41 h3 + ul {
+    margin-block: 6px
+}
+
+.fi41 .fi-tools {
+    gap: 12px 22px;
+    justify-content: space-between
+}
+
+.fi41 .fi-packet-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    justify-items: start;
+}
+
+@container (max-width: 1040px) {
+    .fi41 .fi-packet-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fi41 .fi-packet-tools .fi-options strong {
+        min-width: 4.5rem;
+    }
+}
+
+.fi41 .fi-options {
+    font-size: 14px
+}
+
+.fi41 button {
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--surface);
+    color: inherit;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    padding: 8px 13px;
+    transition: background .2s, border-color .2s
+}
+
+.fi41 button:is(:hover,[aria-pressed=true]) {
+    border-color: var(--coral);
+    background: var(--tint);
+    color: var(--coral)
+}
+
+.fi41 :focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px
+}
+
+.fi41 .fi-path {
+    display: grid;
+    grid-template-columns:1fr .85fr 1fr .85fr 1fr;
+    align-items: center;
+    padding: 12px 0
+}
+
+.fi41 .fi-end {
+    justify-items: center;
+    gap: 4px;
+    background: var(--surface);
+    text-align: center
+}
+
+.fi41 .fi-end:nth-child(3) {
+    background: var(--tint);
+    border-color: var(--stroke)
+}
+
+.fi41 .fi-line {
+    position: relative;
+    height: 2px;
+    background: currentColor;
+    text-align: center;
+    color: var(--coral)
+}
+
+.fi41 .fi-line span {
+    position: relative;
+    top: -34px;
+    font-size: 14px;
+    font-weight: 700
+}
+
+.fi41 .fi-line svg {
+    position: absolute;
+    right: -3px;
+    top: -11px
+}
+
+.fi41 [data-allow=true] {
+    --state: color-mix(in srgb, #10b981 69%, var(--addressing-text))
+}
+
+.fi41 [data-allow=false] {
+    --state: color-mix(in srgb, #ef4444 72%, var(--addressing-text))
+}
+
+.fi41 .fi-exit, .fi41 .fi-fields b, .fi41 .fi-result strong {
+    color: var(--state)
+}
+
+.fi41 [data-allow=false] .fi-exit {
+    background: linear-gradient(to right, currentColor 46%, transparent 46%)
+}
+
+.fi41 [data-allow=false] .fi-exit svg {
+    right: calc(50% - 12px);
+    background: var(--module-panel)
+}
+
+.fi41 .fi-line:before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    border-radius: 50%;
+    animation: fi-transfer .75s linear both
+}
+
+.fi41 .fi-exit:before {
+    animation-delay: .75s
+}
+
+.fi41 [data-allow=false] .fi-exit:before {
+    display: none
+}
+
+@keyframes fi-transfer {
+    0% {
+        left: 0;
+        opacity: 0
+    }
+    10%, 90% {
+        opacity: 1
+    }
+    100% {
+        left: 95%;
+        opacity: 0
+    }
+}
+
+.fi41 .fi-result {
+    background: color-mix(in srgb, var(--state) 8%, transparent);
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 3px solid var(--state)
+}
+
+.fi41 .fi-result strong {
+    margin-right: 8px
+}
+
+.fi41 :is(.fi-fields>div,.fi-rule) {
+    gap: 6px;
+    background: var(--surface);
+    font-size: 14px
+}
+
+.fi41 code {
+    display: block;
+    color: inherit;
+    font-size: 15px;
+    white-space: normal
+}
+
+.fi41 .fi-rule {
+    display: grid;
+    grid-template-columns:.7fr 1fr 1fr .7fr;
+    padding: 12px;
+    border: 1px solid var(--edge);
+    border-radius: 9px
+}
+
+.fi41 .fi-rule[data-active=true] {
+    background: var(--tint);
+    border-color: var(--coral)
+}
+
+@container (max-width:900px) {
+    .fi41 .fi-cards {
+        grid-template-columns:1fr
+    }
+
+    .fi41 .fi-fields {
+        grid-template-columns:1fr 1fr
+    }
+}
+
+@container (max-width:720px) {
+    .fi41 .fi-path {
+        grid-template-columns:1fr;
+        gap: 0
+    }
+
+    .fi41 .fi-line {
+        height: 60px;
+        width: 2px;
+        margin: auto
+    }
+
+    .fi41 .fi-line svg {
+        transform: rotate(90deg);
+        top: auto;
+        bottom: -2px;
+        right: -11px
+    }
+
+    .fi41 .fi-line span {
+        position: absolute;
+        left: 20px;
+        top: 17px;
+        white-space: nowrap
+    }
+
+    .fi41 [data-allow=false] .fi-exit {
+        background: linear-gradient(currentColor 40%, transparent 40%)
+    }
+
+    .fi41 [data-allow=false] .fi-exit svg {
+        bottom: 18px
+    }
+
+    .fi41 .fi-line:before {
+        display: none
+    }
+
+    .fi41 .fi-rule {
+        grid-template-columns:1fr 1fr
+    }
+}
+
+@container (max-width:440px) {
+    .fi41 .fi-fields, .fi41 .fi-rule {
+        grid-template-columns:1fr
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi41 .fi-line:before {
+        display: none
+    }
+}

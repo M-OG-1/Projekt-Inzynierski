@@ -24,6 +24,7 @@ from projekt_inzynierski.modules.firewall.section06_tasks import TASKS_06, publi
 from projekt_inzynierski.modules.firewall.section04_tasks import TASKS_04
 from projekt_inzynierski.modules.firewall.simulator import Packet, RuleValidationError
 from projekt_inzynierski.modules.firewall.policy_audit import audit_policy
+from projekt_inzynierski.modules.firewall import extended_lab
 
 
 PUBLISHED_SECTION_IDS = frozenset({"s01", "s02", "s03", "s04", "s05", "s06"})
@@ -95,6 +96,44 @@ def register_firewall_api(app):
     published_exercises = frozenset(
         exercise.id for section in published_sections for exercise in section.exercises
     ) & ready_ids
+
+    @app.get("/api/modules/firewall/network-lab")
+    @student_access(None)
+    def get_network_lab():
+        try:
+            return response_ok(extended_lab.manifest(request.args.get("mission")))
+        except RuleValidationError as exc:
+            return response_error(str(exc), 400)
+
+    @app.post("/api/modules/firewall/network-lab/run")
+    @student_access(None)
+    def run_network_lab():
+        if request.content_length is not None and request.content_length > 16384:
+            return response_error("Konfiguracja jest za długa.", 413)
+        if not request.is_json:
+            return response_error("Wymagany jest dokument JSON.", 400)
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return response_error("Oczekiwano obiektu JSON.", 400)
+        try:
+            return response_ok(extended_lab.run(payload.get("policy"), payload.get("mission_id")))
+        except RuleValidationError as exc:
+            return response_error(str(exc), 400)
+
+    @app.post("/api/modules/firewall/network-lab/probe")
+    @student_access(None)
+    def probe_network_lab():
+        if request.content_length is not None and request.content_length > 16384:
+            return response_error("Konfiguracja jest za długa.", 413)
+        if not request.is_json:
+            return response_error("Wymagany jest dokument JSON.", 400)
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return response_error("Oczekiwano obiektu JSON.", 400)
+        try:
+            return response_ok(extended_lab.probe(payload.get("policy"), payload.get("packet")))
+        except RuleValidationError as exc:
+            return response_error(str(exc), 400)
 
     def student_sections():
         curriculum = FIREWALL_CURRICULUM.to_dict(ready_ids=ready_ids)

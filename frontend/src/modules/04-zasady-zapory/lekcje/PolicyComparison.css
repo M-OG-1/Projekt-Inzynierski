@@ -1,0 +1,75 @@
+.fi41 .fw-packet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--tint);
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.fi41 .fw-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+}
+
+.fi41 .fw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .94rem;
+    text-align: left;
+    background: var(--surface);
+    white-space: nowrap;
+}
+
+.fi41 .fw-table :is(td, th) { padding: 12px 16px; text-align: left; }
+.fi41 .fw-table tbody tr { border-top: 1px solid var(--edge); }
+.fi41 .fw-table thead { background: var(--module-panel); }
+.fi41 .fw-table [data-hit=true] {
+    background: var(--tint);
+    box-shadow: inset 3px 0 var(--coral);
+}
+.fi41 .fw-decision {
+    display: inline-block;
+    font-size: .82rem;
+    font-weight: 750;
+    padding: 3px 11px;
+    border-radius: 99px;
+    color: var(--state);
+    background: color-mix(in srgb, var(--state) 12%, transparent);
+}
+
+.fi41 .fw-packet strong, .fi41 .fw-session b { color: var(--coral); }
+.fi41 .fw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fi41 .fw-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(14px, 1.5vw, 22px);
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-top: 3px solid var(--state);
+}
+.fi41 .fw-verdict .fw-decision { margin-left: auto; }
+.fi41 .fw-session, .fi41 .fw-verdict .fi-options {
+    margin-top: auto;
+    padding: 14px;
+    background: var(--module-panel);
+    border-radius: 8px;
+    font-size: .9rem;
+}
+.fi41 .fw-verdict .fi-options strong { width: 100%; }
+.fi41 .fw-session { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.fi41 .fw-session :is(b,code) { text-align: right; }
+.fi41 .fw-session span:last-child { grid-column: 1 / -1; }
+
+@container (max-width: 860px) {
+    .fi41 .fw-pair { grid-template-columns: 1fr; }
+    .fi41 .fw-table :is(td, th) { padding: 9px; }
+}
+@container (max-width: 420px) {
+    .fi41 .fw-session { grid-template-columns: 1fr; }
+    .fi41 .fw-session :is(b,code) { text-align: left; }
+}

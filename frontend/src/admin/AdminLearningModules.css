@@ -1,0 +1,195 @@
+.admin-learning {
+  margin-top: 20px;
+  color: #172033;
+}
+
+.admin-learning-intro {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  line-height: 1.65;
+}
+
+.admin-learning-notice {
+  padding: 10px 12px;
+  border: 1px solid #d5e0ec;
+  border-radius: 8px;
+  background: #f4f8ff;
+}
+
+.admin-learning-error {
+  border-color: #efb6b6;
+  background: #fff3f3;
+  color: #982c2c !important;
+}
+
+.admin-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.admin-page .admin-learning-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 120px;
+  padding: 14px;
+  border: 1px solid #dbe5f0;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.35;
+  background: #fff;
+}
+
+.admin-page .admin-learning-card[aria-pressed='true'] {
+  border-color: #4774d6;
+  background: #eef4ff;
+  box-shadow: inset 0 0 0 1px #4774d6;
+}
+
+.admin-page .admin-learning-card:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.admin-learning-number,
+.admin-learning-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .075em;
+  color: #3262b8;
+}
+
+.admin-learning-counter {
+  margin-top: auto;
+  font-size: 12px;
+  color: #62738c;
+}
+
+.admin-learning-detail {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  background: #fbfcff;
+}
+
+.admin-learning-detail-header,
+.admin-learning-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.admin-learning-detail h3 {
+  margin: 6px 0;
+  font-size: 20px;
+}
+
+.admin-learning-detail-header p {
+  margin: 6px 0;
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+.admin-page .admin-learning-primary,
+.admin-page .admin-learning-item-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #c9d9f1;
+  text-decoration: none;
+  color: #1d4b96;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-page .admin-learning-primary {
+  background: #2857ae;
+  border-color: #2857ae;
+  color: #fff;
+}
+
+.admin-page .admin-learning-primary:hover {
+  background: #1d4489;
+}
+
+.admin-page .admin-learning-item-link:hover {
+  background: #eff6ff;
+}
+
+.admin-learning-detail h4 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+}
+
+.admin-learning-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-learning-items li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6ecf5;
+}
+
+.admin-learning-item-number {
+  color: #72819a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-learning-item-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.admin-learning-planned {
+  color: #65748c;
+  font-size: 11px;
+}
+
+.admin-learning-empty {
+  color: #65748c;
+  font-size: 13px;
+}
+
+.admin-learning-footer {
+  align-items: center;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+}
+
+.admin-learning-footer p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .admin-learning-detail {
+    padding: 12px;
+  }
+  .admin-learning-items li {
+    flex-wrap: wrap;
+  }
+  .admin-learning-item-link,
+  .admin-learning-planned {
+    margin-left: auto;
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { readApiResponse } from '../apiResponse.js'
 import AuthSwitch from './AuthSwitch.jsx'
+import PasswordField from './PasswordField.jsx'
 
 export default function RegisterForm({ onSuccess, onBack }) {
   const [error, setError] = useState('')
@@ -48,10 +49,7 @@ export default function RegisterForm({ onSuccess, onBack }) {
   }
 
   return (
-    <main className="login-page">
-      <section className="login-card" aria-labelledby="register-title">
-         <h1 id="register-title">Zaloguj się</h1>
-
+    <>
         <AuthSwitch
           isRegister
           disabled={isSubmitting}
@@ -59,22 +57,11 @@ export default function RegisterForm({ onSuccess, onBack }) {
         />
 
         <form className="login-form" onSubmit={handleRegister}>
-          <label htmlFor="register-login">Login</label>
-          <input
-            id="register-login"
-            name="login"
-            autoComplete="username"
-            required
-          />
-
-          <label htmlFor="register-password">Hasło</label>
-          <input
-            id="register-password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            required
-          />
+          <div className="auth-field">
+            <label htmlFor="register-login">Login</label>
+            <input id="register-login" name="login" autoComplete="username" required />
+          </div>
+          <PasswordField id="register-password" autoComplete="new-password" />
 
           {error && <p className="login-error" role="alert">{error}</p>}
 
@@ -82,7 +69,6 @@ export default function RegisterForm({ onSuccess, onBack }) {
             {isSubmitting ? 'Tworzenie konta…' : 'Utwórz konto'}
           </button>
         </form>
-      </section>
-    </main>
+    </>
   )
 }

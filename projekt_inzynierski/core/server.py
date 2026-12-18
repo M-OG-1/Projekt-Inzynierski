@@ -1,19 +1,5 @@
 """
 Copyright (C) 2026 Mikołaj Ostoja-Gajewski
-This is free and unencumbered software released into the public domain.
-
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
-
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
@@ -23,17 +9,18 @@ OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
-For more information, please refer to <https://unlicense.org/>
 """
 
 import base64
 import os
+import sqlite3
 from functools import wraps
 from types import NoneType
 
 from flask import Flask, request, redirect, session, render_template, send_file, make_response, url_for, Response
 
 from . import util
+from .admin_queries import read_admin_query
 from .config import get_config, init_config
 from .database import DatabaseAccess
 from .logging import log_init, log_bad_request, log_info, log_unauthorized, log_access_info
@@ -64,7 +51,7 @@ class AppServer(Flask):
         self.db = DatabaseAccess(self.db_path)
         self.proxy_ip_header = proxy_ip_header
         if self.db.first_init:
-            new_user("admin", "admin", 2, self.db)
+            new_user("admin", "admin", 100, self.db)
 
         def check_auth(perm_level):
             def _decorator(func):
@@ -122,7 +109,7 @@ class AppServer(Flask):
             return render_template("index.html"), 200
 
         @self.route("/admin")
-        @check_auth(2)
+        @check_auth(3)
         def admin_route(user_id, token) -> tuple[str, int]:
             return render_template("index.html"), 200
 
@@ -147,6 +134,8 @@ class AppServer(Flask):
                 token = generate_token(l, self.db)
                 if token:
                     # r = redirect(url_for("user_route"))
+                    log_access_info(self._get_request_ip(), request.path, "Logged in as: " + l)
+
                     r = api_response(message="Logged in successfully, cookie set")
                     r.set_cookie(TOKEN_COOKIE_NAME, token.decode(TOKEN_STR_ENCODING))
                     return r, 200
@@ -220,13 +209,13 @@ class AppServer(Flask):
 #       API Dla adminów
 
         @self.route("/api/get_config", methods=["GET"])
-        @check_auth(2)
+        @check_auth(3)
         def get_config_r(user_id, token) -> tuple[Response, int]:
             log_access_info(self._get_request_ip(), request.path, "Requested config", user_id)
             return api_response(data=get_config()), 200
 
         @self.route("/api/set_config_value", methods=["POST"])
-        @check_auth(2)
+        @check_auth(3)
         def set_config_value(user_id, token) -> tuple[Response, int]:
             if "key" not in request.form.keys():
                 log_bad_request(self._get_request_ip(), request.path, "No key provided")
@@ -243,22 +232,45 @@ class AppServer(Flask):
                 return api_response(), 200
             return api_error(message="Failed to set value"), 400
 
-        @self.route("/api/sql", methods=["POST"])
-        @check_auth(2)
-        def sql(user_id, token) -> tuple[Response, int]:
-            if "query" not in request.form.keys():
-                return api_error(message="No query provided"), 400
-            q = request.form["query"]
-            r = self.db.query(q)
-            r2 = []
-            for row in r:
-                rv = []
-                for e in row:
-                    if type(e) == bytes:
-                        rv.append(e.decode('utf-8'))
-                    else:
-                        rv.append(e)
-                r2.append(rv)
-            return api_response(data=r2), 200
 
+        # @self.route("/api/sql", methods=["POST"])
+        # @check_auth(3)
+        # def sql(user_id, token) -> tuple[Response, int]:
+        #     if "query" not in request.form.keys():
+        #         return api_error(message="No query provided"), 400
+        #     q = request.form["query"]
+        #     r = self.db.query(q)
+        #     r2 = []
+        #     for row in r:
+        #         rv = []
+        #         for e in row:
+        #             if type(e) == bytes:
+        #                 rv.append(e.decode('utf-8'))
+        #             else:
+        #                 rv.append(e)
+        #         r2.append(rv)
+        #     return api_response(data=r2), 200
+
+
+        """
+        Copyright (C) 2026 Makary Olejarczyk
+        """
+
+        @self.route("/api/sql", methods=["POST"])
+        @check_auth(3)
+        def sql(user_id, token) -> tuple[Response, int]:
+            query = request.form.get("query", "").strip()
+            if not query or len(query) > 4000:
+                log_bad_request(self._get_request_ip(), request.path, "Invalid SQL Query")
+                return api_error(message="Wpisz zapytanie o długości do 4000 znaków."), 400
+            try:
+                log_access_info(self._get_request_ip(), request.path, "Executing SQL Query: " + query, user_id)
+                result = read_admin_query(self.db_path, query)
+            except ValueError as exc:
+                return api_error(message=str(exc)), 400
+            except sqlite3.Error as exc:
+                if getattr(exc, "sqlite_errorcode", None) == sqlite3.SQLITE_INTERRUPT:
+                    return api_error(message="Zapytanie trwało za długo. Zawęź zakres danych."), 400
+                return api_error(message="Sprawdź składnię zapytania i użyj dostępnych tabel oraz kolumn."), 400
+            return api_response(data=result), 200
 

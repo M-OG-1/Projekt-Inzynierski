@@ -1,0 +1,317 @@
+import {securitySection} from '../modules/03-podstawy-bezpieczenstwa/modul.js'
+import {readApiResponse} from '../apiResponse.js'
+import {useEffect, useState} from 'react'
+import {Search, Layers, ArrowRight, Monitor, TrendingUp, Clock3} from 'lucide-react'
+import './Dashboard.css'
+import TopBar from '../components/TopBar.jsx'
+import ModulePage from '../modules/wspolne/widok/ModulePage.jsx'
+import {networkBasicsSection, replacedSectionId} from '../modules/01-podstawy-sieci/modul.js'
+import {ipAddressingSection} from '../modules/02-adresacja-ip/modul.js'
+import ModuleArt from './ModuleArt.jsx'
+import {moduleThemes} from '../modules/moduleThemes.js'
+
+const localTaskIds = new Set([
+    ...networkBasicsSection.exercises.filter(task => task.id !== 'podstawy-test'),
+    ...ipAddressingSection.exercises,
+].map(task => task.id))
+const actions = {'not-started':'Rozpocznij', 'in-progress':'Kontynuuj', completed:'Zobacz'}
+// Numery na kartach są niezależne od identyfikatorów zapisanych w historii i API.
+const learningPath = [
+    'podstawy-sieci', 's02', 'security-basics',
+    's03', 's04', 's05',
+    'secure-communication', 's06', 'incident-response',
+]
+
+const plannedModules = [
+    {id: 'secure-communication', title: 'Bezpieczna komunikacja sieciowa'},
+    {id: 'incident-response', title: 'Reagowanie na incydenty bezpieczeństwa'},
+]
+
+const filters = [
+    ['all', 'Wszystkie'],
+    ['in-progress', 'W trakcie'],
+    ['not-started', 'Do rozpoczęcia'],
+    ['completed', 'Ukończone'],
+]
+
+
+async function fetchDashboardData(path, signal) {
+    const response = await fetch(path, {signal, cache: 'no-store'})
+
+    if (
+        response.status === 401 ||
+        (response.redirected && new URL(response.url).pathname === '/')
+    ) {
+        window.location.replace('/')
+        throw new Error('Sesja wygasła.')
+    }
+
+    const result = await readApiResponse(response)
+    if (!response.ok || result.success === false || result.data == null) {
+        throw new Error(result.message || 'Nie udało się pobrać danych.')
+    }
+
+    return result.data
+}
+
+export default function Dashboard() {
+    const [data, setData] = useState(null)
+    const [error, setError] = useState('')
+    const [activeFilter, setActiveFilter] = useState('all')
+    const [query, setQuery] = useState('')
+    const [themePreference, setThemePreference] = useState(() => {
+        try {
+            return window.localStorage.getItem('netedu-theme')
+        } catch {
+            return null
+        }
+    })
+
+    function changeTheme(theme) {
+        setThemePreference(theme)
+        try {
+            window.localStorage.setItem('netedu-theme', theme)
+        } catch {
+            // The theme still works for the current page when storage is disabled.
+        }
+    }
+
+    useEffect(() => {
+        const controller = new AbortController()
+
+        async function loadDashboard() {
+            try {
+                const user = await fetchDashboardData(
+                    '/api/own_data',
+                    controller.signal,
+                )
+                const progress = await fetchDashboardData(
+                    '/api/own_module_progress',
+                    controller.signal,
+                )
+
+                const sections = await fetchDashboardData(
+                    '/api/modules/firewall/sections',
+                    controller.signal,
+                )
+                if (
+                    !Array.isArray(sections) || sections.some(section =>
+                        typeof section?.id !== 'string' || typeof section.title !== 'string' ||
+                        !Array.isArray(section.lessons) || !Array.isArray(section.exercises)
+                    )
+                ) {
+                    throw new Error('Nie udało się odczytać listy modułów.')
+                }
+
+                if (!controller.signal.aborted) setData({user, progress, sections})
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    setError(err.message || 'Nie udało się wczytać dashboardu.')
+                }
+            }
+        }
+
+        loadDashboard()
+        return () => controller.abort()
+    }, [])
+
+    const theme = themePreference === 'light' ? 'light' : 'dark'
+    if (error) {
+        return (
+            <main className="dashboard">
+                <p role="alert">{error}</p>
+                <button type="button" onClick={() => window.location.reload()}>
+                    Spróbuj ponownie
+                </button>
+            </main>
+        )
+    }
+
+    if (!data) {
+        return (
+            <main className="dashboard" role="status">
+                Wczytywanie dashboardu…
+            </main>
+        )
+    }
+
+    const {user, progress, sections: fetchedSections} = data
+    const basics = fetchedSections.find(section => section.id === networkBasicsSection.id) ?? networkBasicsSection
+    const sections = [basics, ipAddressingSection, securitySection, ...fetchedSections.filter(section =>
+        section.id !== securitySection.id &&
+        section.id !== replacedSectionId && section.id !== networkBasicsSection.id &&
+        section.id !== ipAddressingSection.id
+    )]
+    const isAdmin = user.perms > 1
+    const accountProps = {user, theme, onThemeChange: changeTheme}
+    const storageKey = 'netedu:catalog:' + encodeURIComponent(user.login ?? user.id)
+    let history = {}
+    try {
+        history = JSON.parse(localStorage.getItem(storageKey)) || {}
+    } catch { /* Nawigacja działa także bez pamięci lokalnej. */ }
+
+    function remember(sectionId, itemId, passedId) {
+        try {
+            const current = JSON.parse(localStorage.getItem(storageKey)) || {}
+            const entry = current[sectionId] ?? {}
+            const seen = new Set(entry.seen)
+            seen.add(itemId)
+            const passed = new Set(entry.passed)
+            if (passedId) passed.add(passedId)
+            current[sectionId] = {last: itemId, seen: [...seen], passed: [...passed]}
+            current.lastSection = sectionId
+            localStorage.setItem(storageKey, JSON.stringify(current))
+        } catch { /* Brak dostępu do pamięci przeglądarki. */ }
+    }
+
+    const modules = sections.map(section => {
+        const {id, title, exercises, lessons} = section
+        const local = history[id] ?? {}
+        const tasks = exercises.filter(task => task.implementation_status === 'ready' || localTaskIds.has(task.id))
+        const onlyLessons = !tasks.length
+        const saved = {...(id === ipAddressingSection.id ? {} : progress?.[id])}
+        for (const task of tasks) {
+            if (localTaskIds.has(task.id) && local.passed?.includes(task.id)) saved[task.id] = true
+        }
+        if (section.manualReading) {
+            for (const lesson of lessons) saved[lesson.id] = local.passed?.includes(lesson.id) ?? false
+        }
+        const complete = id !== ipAddressingSection.id && user.completed_modules?.includes(id)
+        const total = onlyLessons ? lessons.length : tasks.length
+        const count = complete ? total : onlyLessons
+            ? lessons.filter(item => section.manualReading ? saved[item.id] : local.seen?.includes(item.id)).length
+            : tasks.filter(item => saved[item.id] === true).length
+        const trackProgress = !onlyLessons || section.manualReading
+        const started = trackProgress && count > 0
+        const status = complete || (trackProgress && total > 0 && count === total) ? 'completed' : started ? 'in-progress' : 'not-started'
+        const visual = moduleThemes[id] ?? {color:'#4acbfa', ink:'#006682', tags:[]}
+        const next = tasks.find(item => saved[item.id] !== true)
+        const resume = local.last ?? (started ? next?.id : null)
+        const url = '/home?module=' + encodeURIComponent(id)
+        return {id, title, section, saved, total, count, status, onlyLessons, visual,
+            description: visual.description ?? section.learning_goal, percent:total ? Math.round(count*100/total) : 0,
+            href:resume ? url + '&item=' + encodeURIComponent(resume) : url}
+    })
+    const params = new URLSearchParams(window.location.search)
+    const selected = params.get('module')
+    if (selected !== null) {
+        const current = modules.find(mod => mod.id === (selected === replacedSectionId ? basics.id : selected))
+        if (current) {
+            return <ModulePage key={current.id} section={current.section} isAdmin={isAdmin}
+                savedProgress={current.saved} initialItem={params.get('item')} onVisit={remember}
+                {...accountProps}/>
+        }
+        return <div className="dashboard-page" data-theme={theme}>
+            <TopBar backHref="/home" showAdminLink={isAdmin} {...accountProps}/>
+            <main className="dashboard"><h1>Moduł niedostępny</h1></main>
+        </div>
+    }
+
+    const progressView = params.get('view') === 'progress'
+    const catalogFilters = progressView ? filters : [...filters, ['planned', 'W przygotowaniu']]
+    const catalog = [
+        ...modules,
+        ...plannedModules.filter(item => !modules.some(mod => mod.id === item.id)).map(item => ({
+            ...item,
+            status: 'planned',
+            visual: moduleThemes[item.id],
+            description: moduleThemes[item.id].description,
+        })),
+    ]
+    const rank = id => learningPath.indexOf(id) === -1 ? learningPath.length : learningPath.indexOf(id)
+    const cards = catalog
+        .sort((a, b) => rank(a.id) - rank(b.id))
+        .map((mod, index) => ({...mod, number: index + 1}))
+        .filter(mod => !progressView || mod.status !== 'planned')
+    const matching = cards.filter(mod => [mod.title, mod.id, ...mod.visual.tags]
+        .some(value => value.toLowerCase().includes(query.trim().toLowerCase())))
+    const visible = matching.filter(mod => activeFilter === 'all' || mod.status === activeFilter)
+    const completed = modules.filter(mod => mod.status === 'completed').length
+    const percent = Math.round(completed*100/modules.length)
+    const withTasks = modules.filter(mod => !mod.onlyLessons)
+    const total = withTasks.reduce((sum, mod) => sum + mod.total, 0)
+    const passed = withTasks.reduce((sum, mod) => sum + mod.count, 0)
+    const recent = modules.find(mod => mod.id === history.lastSection)
+    const next = recent ?? modules.find(mod => mod.status === 'in-progress') ?? modules[0]
+    return (
+        <div className="dashboard-page" data-theme={theme}>
+            <TopBar showAdminLink={isAdmin} {...accountProps}>
+                <nav aria-label="Panel nauki" className="dash-nav">
+                    <a href="/home" aria-current={!progressView ? 'page' : undefined}><Layers/>Moduły</a>
+                    <span className="dash-pending" title="Symulator sieci" aria-label="Symulator sieci w toku"><Monitor aria-hidden="true"/>W toku</span>
+                    <a href="/home?view=progress" aria-current={progressView ? 'page' : undefined}><TrendingUp/>Postępy</a>
+                </nav>
+            </TopBar>
+            <main className="dashboard">
+                <header className="dash-overview">
+                    <div className="dash-title">
+                        <h1>{progressView ? 'Postępy w nauce' : 'Moduły edukacyjne'}</h1>
+                        <p>{progressView ? 'Postęp w zadaniach i przejrzane lekcje w poszczególnych modułach.' : 'Ścieżka nauki i symulacji bezpieczeństwa sieci komputerowych'}</p>
+                    </div>
+                    <div className="dash-stats">
+                        <div className="dash-box">
+                            <span>Ukończone moduły</span>
+                            <strong>{completed} / {modules.length}</strong>
+                            <b style={{'--fill': percent+'%'}}>{percent}%</b>
+                        </div>
+                        <div className="dash-box">
+                            <span>Ukończone zadania</span>
+                            <div className="dash-row"><strong>{passed} / {total}</strong><span>{total ? Math.round(passed*100/total) : 0}%</span></div>
+                            <progress value={passed} max={total || 1} aria-label="Ukończone zadania"/>
+                        </div>
+                        <div className="dash-box dash-last">
+                            <span>{recent ? 'Ostatnia aktywność' : 'Kolejny moduł'}</span>
+                            <strong title={next.title}>{next.title}</strong>
+                            <a href={next.href}>{recent && next.status === 'not-started' ? 'Wróć' : actions[next.status]} <ArrowRight/></a>
+                        </div>
+                    </div>
+                </header>
+                <div className="dash-row dash-toolbar">
+                    <div className="dash-filters" role="group" aria-label="Filtruj moduły">
+                        {catalogFilters.map(([id,label]) => <button key={id} type="button" aria-pressed={activeFilter===id}
+                            onClick={() => setActiveFilter(id)}>
+                            {label} ({matching.filter(mod => id === 'all' || mod.status === id).length})
+                        </button>)}
+                    </div>
+                    <label className="dash-search"><Search/><input type="search" aria-label="Szukaj modułu"
+                        placeholder="Szukaj modułu…" value={query} onChange={event => setQuery(event.target.value)}/></label>
+                </div>
+                {!visible.length && <p role="status">Brak pasujących modułów. Zmień filtr lub wyszukiwane hasło.</p>}
+                <section className={progressView ? 'dash-list' : 'dash-grid'} aria-label="Lista modułów">
+                    {visible.map(mod => <article key={mod.id} className="dash-card" data-status={mod.status}
+                        style={{'--accent':theme === 'dark' ? mod.visual.color : mod.visual.ink}}>
+                        <ModuleArt id={mod.id}/>
+                        <div className="dash-info">
+                            <div className="dash-row">
+                                <span>Moduł {mod.number}</span>
+                                <span>{catalogFilters.find(([id]) => id === mod.status)[1].replace('Ukończone','Ukończony')}</span>
+                            </div>
+                            <h2>{mod.title}</h2>
+                            {!progressView && <>
+                                <p>{mod.description}</p>
+                                <div className="dash-tags">{mod.visual.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                            </>}
+                        </div>
+                        {mod.status === 'planned' ? (
+                            <footer>
+                                <span className="dash-preview"><Clock3 size={16} aria-hidden="true"/>Materiały wkrótce</span>
+                            </footer>
+                        ) : (
+                            <footer>
+                                <div>
+                                    <div className="dash-row">
+                                        <span>{mod.section.manualReading ? 'Przeczytano ' : mod.onlyLessons ? 'Przejrzano ' : ''}{mod.count} z {mod.total} {mod.onlyLessons ? 'lekcji' : 'zadań'}</span>
+                                        <span>{mod.percent}%</span>
+                                    </div>
+                                    <progress value={mod.count} max={mod.total || 1} aria-label={'Postęp • ' + mod.title}/>
+                                </div>
+                                <a href={mod.href} aria-label={actions[mod.status] + ' • ' + mod.title}>{actions[mod.status]} <ArrowRight/></a>
+                            </footer>
+                        )}
+                    </article>)}
+                </section>
+                {progressView && <p className="dash-note">Historia lekcji i wyniki lokalnych ćwiczeń są zapisywane w tej przeglądarce. Przejrzenie lekcji nie zalicza zadania.</p>}
+            </main>
+        </div>
+    )
+}

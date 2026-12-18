@@ -10,7 +10,7 @@ from typing import Any, Mapping
 from ipaddress import IPv4Network
 
 from projekt_inzynierski.core.module import Module, Task
-from projekt_inzynierski.modules.firewall.section01_tasks import CheckResult, Evaluation, check, network
+from projekt_inzynierski.modules.firewall.section01_tasks import Evaluation, check, network
 from projekt_inzynierski.modules.firewall.simulator import (
     FirewallPolicy, RuleValidationError, packet,
 )

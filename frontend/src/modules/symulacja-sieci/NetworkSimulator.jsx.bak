@@ -1,0 +1,272 @@
+import {useEffect, useMemo, useState} from 'react'
+import {
+    AlertCircle, ArrowDown, ArrowDownUp, ArrowRight, ArrowUp, CheckCircle2,
+    CircleHelp, Database, Globe2, Laptop, Play, Plus, RotateCcw, Server,
+    Shield, ShieldAlert, ShieldCheck, Trash2, Wifi, XCircle,
+} from 'lucide-react'
+import {readApiResponse} from '../../apiResponse.js'
+import './NetworkSimulator.css'
+
+const zoneIcons = {
+    internet: Globe2, staff: Laptop, guests: Wifi,
+    dmz: Server, internal: Database, admin: ShieldCheck,
+}
+const blankRule = {
+    source: '10.10.10.0/24', destination: '10.10.40.10/32',
+    protocol: 'TCP', destination_port: 443, action: 'ALLOW',
+}
+
+async function getApi(url, options = {}) {
+    const response = await fetch(url, {cache: 'no-store', ...options})
+    if (response.status === 401) {
+        window.location.replace('/')
+        throw new Error('Sesja wygasła. Zaloguj się ponownie.')
+    }
+    const body = await readApiResponse(response)
+    if (!response.ok || body.success !== true) {
+        throw new Error(body.message || 'Nie udało się połączyć z symulatorem.')
+    }
+    return body.data
+}
+
+function copyPolicy(policy) {
+    return {default_action: policy.default_action, rules: policy.rules.map(rule => ({...rule}))}
+}
+
+function ZoneCard({zone, devices, selectedId, activePair, onSelect}) {
+    const Icon = zoneIcons[zone.id] ?? Server
+    const highlighted = devices.some(device => activePair.includes(device.id))
+    return (
+        <section className={'nsl-zone' + (highlighted ? ' nsl-zone--active' : '')}>
+            <div className="nsl-zone-heading"><Icon size={17} aria-hidden="true"/>
+                <div><h4>{zone.name}</h4><small>{zone.cidr}</small></div>
+            </div>
+            {devices.map(device => (
+                <button key={device.id} type="button"
+                    className={'nsl-device' + (selectedId === device.id ? ' nsl-device--selected' : '') + (activePair.includes(device.id) ? ' nsl-device--active' : '')}
+                    onClick={() => onSelect(device.id)} aria-pressed={selectedId === device.id}>
+                    <span>{device.name}</span><code>{device.ip}</code>
+                </button>
+            ))}
+        </section>
+    )
+}
+
+function RuleRow({rule, index, length, onUpdate, onMove, onRemove}) {
+    const text = (field, label, list) => (
+        <label className="nsl-rule-field">
+            <span>{label}</span>
+            <input aria-label={label + ' reguły ' + (index + 1)} type="text" list={list}
+                value={rule[field] ?? ''}
+                onChange={event => onUpdate(index, field, event.target.value)}/>
+        </label>
+    )
+    return (
+        <div className="nsl-rule-row">
+            <div className="nsl-rule-index">{index + 1}</div>
+            {text('source', 'Źródło (CIDR)', 'nsl-cidr-list')}
+            {text('destination', 'Cel (CIDR)', 'nsl-cidr-list')}
+            <label className="nsl-rule-field nsl-rule-field--short"><span>Protokół</span>
+                <select aria-label={'Protokół reguły ' + (index + 1)} value={rule.protocol}
+                    onChange={event => onUpdate(index, 'protocol', event.target.value)}>
+                    {['TCP', 'UDP', 'ICMP', 'ANY'].map(value => <option key={value}>{value}</option>)}
+                </select>
+            </label>
+            <label className="nsl-rule-field nsl-rule-field--port"><span>Port</span>
+                <input aria-label={'Port reguły ' + (index + 1)} type="text" inputMode="numeric"
+                    disabled={['ANY', 'ICMP'].includes(rule.protocol)}
+                    value={rule.destination_port ?? ''}
+                    onChange={event => onUpdate(index, 'destination_port', event.target.value)}/>
+            </label>
+            <label className="nsl-rule-field nsl-rule-field--action"><span>Akcja</span>
+                <select aria-label={'Akcja reguły ' + (index + 1)} value={rule.action}
+                    onChange={event => onUpdate(index, 'action', event.target.value)}>
+                    <option value="ALLOW">ALLOW</option><option value="DENY">DENY</option>
+                </select>
+            </label>
+            <div className="nsl-rule-tools">
+                <button title="Przesuń regułę wyżej" aria-label={'Przenieś regułę ' + (index + 1) + ' wyżej'} type="button"
+                    disabled={index === 0} onClick={() => onMove(index, -1)}><ArrowUp size={16}/></button>
+                <button title="Przesuń regułę niżej" aria-label={'Przenieś regułę ' + (index + 1) + ' niżej'} type="button"
+                    disabled={index === length - 1} onClick={() => onMove(index, 1)}><ArrowDown size={16}/></button>
+                <button title="Usuń regułę" aria-label={'Usuń regułę ' + (index + 1)} type="button"
+                    onClick={() => onRemove(index)}><Trash2 size={16}/></button>
+            </div>
+        </div>
+    )
+}
+
+export default function NetworkSimulator() {
+    const [network, setNetwork] = useState(null)
+    const [policy, setPolicy] = useState(null)
+    const [result, setResult] = useState(null)
+    const [selectedDevice, setSelectedDevice] = useState('web')
+    const [selectedScenario, setSelectedScenario] = useState(null)
+    const [busy, setBusy] = useState(false)
+    const [error, setError] = useState('')
+    const [isDirty, setIsDirty] = useState(false)
+
+    useEffect(() => {
+        const controller = new AbortController()
+        getApi('/api/modules/firewall/network-lab', {signal: controller.signal})
+            .then(data => {
+                if (!controller.signal.aborted) {
+                    setNetwork(data)
+                    setPolicy(copyPolicy(data.starter_policy))
+                }
+            })
+            .catch(err => {if (err.name !== 'AbortError') setError(err.message)})
+        return () => controller.abort()
+    }, [])
+
+    const devices = useMemo(() => new Map((network?.devices ?? []).map(device => [device.id, device])), [network])
+    const scenarios = useMemo(() => new Map((network?.scenarios ?? []).map(scenario => [scenario.id, scenario])), [network])
+    const selected = devices.get(selectedDevice)
+    const selectedLog = result?.logs.find(row => row.id === selectedScenario)
+    const activeFlow = scenarios.get(selectedScenario)
+    const activePair = activeFlow ? [activeFlow.source, activeFlow.destination] : []
+
+    function update(mutator) {
+        setPolicy(previous => mutator(previous))
+        setResult(null)
+        setError('')
+        setIsDirty(true)
+    }
+    function updateField(index, key, value) {
+        update(previous => ({...previous, rules: previous.rules.map((rule, i) => {
+            if (i !== index) return rule
+            if (key === 'protocol' && (value === 'ANY' || value === 'ICMP')) {
+                return {...rule, protocol: value, destination_port: null}
+            }
+            return {...rule, [key]: value}
+        })}))
+    }
+    function move(index, delta) {
+        update(previous => {
+            const rules = [...previous.rules]
+            const next = index + delta
+            if (next >= 0 && next < rules.length) [rules[index], rules[next]] = [rules[next], rules[index]]
+            return {...previous, rules}
+        })
+    }
+    function reset() {
+        setPolicy(copyPolicy(network.starter_policy))
+        setResult(null)
+        setError('')
+        setIsDirty(false)
+        setSelectedScenario(null)
+    }
+    async function runSimulation() {
+        setBusy(true)
+        setError('')
+        setResult(null)
+        try {
+            const data = await getApi('/api/modules/firewall/network-lab/run', {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({policy}),
+            })
+            setResult(data)
+            setIsDirty(false)
+            setSelectedScenario(data.logs.find(log => !log.passed)?.id ?? data.logs[0]?.id ?? null)
+        } catch (err) {
+            setError(err.message)
+        } finally {
+            setBusy(false)
+        }
+    }
+
+    if (!network || !policy) return <div className="nsl-loading" role="status">{error || 'Ładowanie laboratorium bezpieczeństwa sieci…'}</div>
+
+    const cidrs = [...new Set(['0.0.0.0/0', ...network.zones.filter(zone => zone.id !== 'internet').map(zone => zone.cidr), ...network.devices.map(device => device.ip + '/32')])]
+    const failures = result?.logs.filter(log => !log.passed).length ?? 0
+
+    return (
+        <div className="nsl">
+            <div className="nsl-hero">
+                <div>
+                    <span className="nsl-eyebrow"><Shield size={15}/> LABORATORIUM · SCENARIUSZ 01</span>
+                    <h1>Symulator bezpieczeństwa sieci</h1>
+                    <p>Zarządzaj zaporą firmową. Napraw niebezpieczną politykę i zachowaj dostępność potrzebnych usług.</p>
+                </div>
+                <div className="nsl-hero-badge"><ShieldAlert size={20}/><span>Tryb edukacyjny<br/><strong>Bez rzeczywistego ruchu</strong></span></div>
+            </div>
+            <section className="nsl-overview">
+                <div className="nsl-kpi"><span>Strefy</span><strong>{network.zones.length}</strong><small>Segmenty logiczne</small></div>
+                <div className="nsl-kpi"><span>Urządzenia</span><strong>{network.devices.length}</strong><small>Adresy IPv4</small></div>
+                <div className="nsl-kpi"><span>Reguły</span><strong>{policy.rules.length}<small> / {network.max_rules}</small></strong><small>Pierwsze dopasowanie</small></div>
+                <div className="nsl-kpi"><span>Testy przepływu</span><strong>{network.scenarios.length}</strong><small>Pakiety syntetyczne</small></div>
+            </section>
+
+            <div className="nsl-top-layout">
+                <section className="nsl-panel nsl-map-panel">
+                    <header className="nsl-panel-header"><div><h2>Topologia sieci</h2><p>Kliknij urządzenie, by zobaczyć jego parametry.</p></div><span className="nsl-tag">FIRMA-V1</span></header>
+                    <div className="nsl-hub"><div className="nsl-hub-icon"><Shield size={24}/></div><div><strong>Firewall centralny</strong><small>{policy.default_action === 'DENY' ? 'Domyślnie blokuje ruch' : 'Domyślnie dopuszcza ruch'}</small></div><span className="nsl-hub-online">Symulowany</span></div>
+                    <div className="nsl-zone-grid">
+                        {network.zones.map(zone => <ZoneCard key={zone.id} zone={zone}
+                            devices={network.devices.filter(device => device.zone === zone.id)}
+                            selectedId={selectedDevice} activePair={activePair} onSelect={setSelectedDevice}/>)}
+                    </div>
+                    <div className="nsl-selected"><CircleHelp size={18}/><span><strong>{selected?.name}</strong> · {selected?.ip} · {network.zones.find(zone => zone.id === selected?.zone)?.name}</span></div>
+                </section>
+                <section className="nsl-panel nsl-brief">
+                    <header className="nsl-panel-header"><div><h2>Misja administratora</h2><p>Cel symulacji i kryteria oceny.</p></div></header>
+                    <div className="nsl-mission"><span className="nsl-mission-number">01</span><h3>Zabezpiecz firmową bazę danych</h3>
+                        <p>W konfiguracji startowej znajdują się celowo błędne reguły. Popraw je, nie blokując wymaganej komunikacji.</p>
+                    </div>
+                    <ul className="nsl-goals">
+                        <li><CheckCircle2 size={16}/> Zachowaj dostęp do usług WWW.</li>
+                        <li><CheckCircle2 size={16}/> Zezwól aplikacji na połączenie z bazą.</li>
+                        <li><CheckCircle2 size={16}/> Dopuść SSH wyłącznie z sieci administratorów.</li>
+                        <li><CheckCircle2 size={16}/> Zablokuj niedozwolony dostęp do serwerów.</li>
+                    </ul>
+                    <div className="nsl-notice"><AlertCircle size={18}/><span><strong>Ważne:</strong> ALLOW oznacza decyzję zapory, a nie gwarancję działającego połączenia TCP. Symulator nie realizuje routingu, NAT ani śledzenia sesji.</span></div>
+                </section>
+            </div>
+
+            <section className="nsl-panel nsl-policy">
+                <header className="nsl-panel-header"><div><h2>Polityka bezpieczeństwa</h2><p>Reguły są sprawdzane od góry. Pierwsza pasująca decyduje o wyniku.</p></div>
+                    <div className="nsl-header-actions"><button type="button" className="nsl-button nsl-button--ghost" onClick={reset}><RotateCcw size={16}/> Resetuj</button>
+                        <button type="button" className="nsl-button nsl-button--primary" disabled={busy} onClick={runSimulation}><Play size={16}/>{busy ? 'Uruchamianie…' : 'Uruchom symulację'}</button></div>
+                </header>
+                <datalist id="nsl-cidr-list">{cidrs.map(cidr => <option value={cidr} key={cidr}/>)}</datalist>
+                <div className="nsl-rules">
+                    {policy.rules.map((rule, index) => <RuleRow key={index} rule={rule} index={index} length={policy.rules.length}
+                        onUpdate={updateField} onMove={move} onRemove={indexToRemove => update(previous => ({...previous, rules: previous.rules.filter((_, i) => i !== indexToRemove)}))}/>)}
+                </div>
+                <div className="nsl-policy-footer"><button className="nsl-button nsl-button--ghost" type="button" disabled={policy.rules.length >= network.max_rules}
+                    onClick={() => update(previous => ({...previous, rules: [...previous.rules, {...blankRule}]}))}><Plus size={16}/> Dodaj regułę</button>
+                    <label className="nsl-default">Domyślna decyzja<select value={policy.default_action}
+                        onChange={event => update(previous => ({...previous, default_action: event.target.value}))}><option value="DENY">DENY</option><option value="ALLOW">ALLOW</option></select></label>
+                </div>
+                {isDirty && <p className="nsl-dirty" role="status">Zmieniono konfigurację — uruchom symulację, aby zobaczyć nowe wyniki.</p>}
+                {error && <p className="nsl-error" role="alert"><AlertCircle size={16}/>{error}</p>}
+            </section>
+
+            <section className="nsl-panel nsl-results">
+                <header className="nsl-panel-header"><div><h2>Testy ruchu i dziennik decyzji</h2><p>Każdy wiersz to jeden wirtualny pakiet przetworzony przez silnik Python.</p></div>
+                    {result && <div className={'nsl-score' + (failures === 0 ? ' nsl-score--good' : '')}><strong>{result.passed}/{result.total}</strong><span>poprawnych prób</span></div>}
+                </header>
+                {!result ? <div className="nsl-empty"><ArrowDownUp size={28}/><strong>Wyniki jeszcze niedostępne</strong><span>Skonfiguruj reguły i wybierz „Uruchom symulację”.</span></div> : <>
+                    <div className="nsl-table-scroll"><table className="nsl-table"><thead><tr><th>Źródło → cel</th><th>Usługa</th><th>Wymagane</th><th>Wynik</th><th>Ocena</th><th>Reguła</th></tr></thead><tbody>
+                        {result.logs.map(log => {
+                            const scenario = scenarios.get(log.id)
+                            return <tr key={log.id} className={selectedScenario === log.id ? 'nsl-row-active' : ''}
+                                onClick={() => setSelectedScenario(log.id)}>
+                                <td><button className="nsl-flow-choice" type="button" onClick={() => setSelectedScenario(log.id)}>{devices.get(scenario.source)?.name} <ArrowRight size={13}/> {devices.get(scenario.destination)?.name}</button></td>
+                                <td><code>{scenario.protocol}/{scenario.port}</code></td>
+                                <td><span className={'nsl-decision ' + (scenario.expected_action === 'ALLOW' ? 'nsl-decision--allow' : 'nsl-decision--deny')}>{scenario.expected_action}</span></td>
+                                <td><span className={'nsl-decision ' + (log.action === 'ALLOW' ? 'nsl-decision--allow' : 'nsl-decision--deny')}>{log.action}</span></td>
+                                <td>{log.passed ? <span className="nsl-status nsl-status--pass"><CheckCircle2 size={15}/> OK</span> : <span className="nsl-status nsl-status--fail"><XCircle size={15}/> Błąd</span>}</td>
+                                <td>{log.matched_rule ? '#' + log.matched_rule : 'Domyślna'}</td>
+                            </tr>
+                        })}
+                    </tbody></table></div>
+                    {activeFlow && selectedLog && <div className="nsl-flow-detail"><strong>{activeFlow.purpose}</strong><p>{selectedLog.explanation}</p>
+                        <small>Pakiet: {devices.get(activeFlow.source)?.ip} → {devices.get(activeFlow.destination)?.ip} · {activeFlow.protocol}/{activeFlow.port}</small></div>}
+                    <div className="nsl-findings"><h3>Wnioski z kontroli</h3><div className="nsl-finding-list">{result.findings.map((item, index) => <p key={index} className={'nsl-finding nsl-finding--' + item.severity}><AlertCircle size={17}/>{item.message}</p>)}</div></div>
+                    <p className="nsl-limitations">{result.limitations} Wyniki nie są zapisywane w bazie.</p>
+                </>}
+            </section>
+        </div>
+    )
+}

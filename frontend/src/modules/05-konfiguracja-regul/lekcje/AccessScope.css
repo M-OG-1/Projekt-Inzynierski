@@ -1,0 +1,69 @@
+.access-scope {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+}
+.access-scope [data-grade=ok] { --tone: color-mix(in srgb, #10b981 61%, var(--addressing-text)); }
+.access-scope [data-grade=extra] { --tone: color-mix(in srgb, #ff485c 62%, var(--addressing-text)); }
+.access-scope [data-grade=missing] { --tone: color-mix(in srgb, #f59e0b 65%, var(--addressing-text)); }
+.access-scope .as-controls, .access-scope .as-rule, .access-scope .as-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.access-scope .as-controls { justify-content: space-between; }
+.access-scope .fi-options strong { min-width: auto; }
+.access-scope .as-controls span { font-size: .94rem; color: var(--addressing-muted); }
+.access-scope .as-controls b, .access-scope td b {
+    color: var(--addressing-text);
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    padding: 3px 9px;
+    font-size: .85rem;
+    border-radius: 6px;
+}
+.access-scope .as-rule {
+    border-left: 3px solid var(--coral);
+    border-radius: 6px;
+    background: var(--tint);
+    padding: 11px 16px;
+}
+.access-scope .as-rule b { color: var(--coral); }
+.access-scope code { font-size: .95rem; overflow-wrap: anywhere; }
+.access-scope .as-frame { border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.access-scope table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.access-scope :is(td,th) { text-align: left; padding: 12px 14px; font-size: .96rem; }
+.access-scope th { background: var(--surface); color: var(--addressing-muted); }
+.access-scope th:last-child { width: 23%; }
+.access-scope tbody tr { border-top: 1px solid var(--edge); }
+.access-scope tbody tr:not([data-grade=ok]) {
+    background: color-mix(in srgb, var(--tone) 8%, transparent);
+    box-shadow: inset 3px 0 var(--tone);
+}
+.access-scope td span { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tone); }
+.access-scope td svg { flex: none; }
+.access-scope .as-summary {
+    border: 1px solid color-mix(in srgb, var(--tone) 36%, var(--edge));
+    background: color-mix(in srgb, var(--tone) 8%, transparent);
+    padding: 16px 20px;
+    border-radius: 12px;
+    gap: 16px 28px;
+}
+.access-scope .as-summary div:first-child { flex: 0 1 165px; }
+.access-scope .as-summary > div:last-child { flex: 1 1 360px; }
+.access-scope .as-summary b { display: block; color: var(--tone); }
+.access-scope .as-meter { display: flex; gap: 4px; margin-top: 8px; }
+.access-scope .as-meter i { flex: 1; background: var(--tone); height: 6px; border-radius: 4px; }
+@container (max-width: 860px) {
+    .access-scope :is(table,tbody) { display: block; }
+    .access-scope thead { position: absolute; clip-path: inset(50%); }
+    .access-scope tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding: 12px; gap: 10px; }
+    .access-scope td { padding: 0; overflow-wrap: anywhere; }
+    .access-scope td::before { content: attr(data-field); display: block; font-size: .83rem; color: var(--addressing-muted); margin-bottom: 4px; }
+}
+@container (max-width: 480px) {
+    .access-scope tbody tr { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .access-scope td:is(:nth-child(3),:last-child) { grid-column: 1/-1; }
+    .access-scope .fi-options strong { width: 100%; }
+}

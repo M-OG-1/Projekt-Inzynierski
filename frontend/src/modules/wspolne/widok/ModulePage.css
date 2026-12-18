@@ -1,0 +1,464 @@
+.addressing-view {
+    --addressing-text: #202630;
+    --addressing-muted: #526071;
+    --addressing-line: #d5dbe3;
+    --addressing-accent: #285985;
+    --addressing-selected: #e1ebf5;
+    --module-panel: #f0f5fa;
+    --module-success: #166534;
+    --module-success-bg: #f0fdf4;
+    min-height: 100vh;
+    color: var(--addressing-text);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.addressing-shell {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 28px clamp(16px, 4vw, 40px) 48px;
+}
+
+.addressing-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+    gap: clamp(18px, 3vw, 32px);
+    align-items: start;
+    margin-top: 1.25rem;
+}
+
+.addressing-plan {
+    min-width: 0;
+    padding: 16px 12px;
+    border: 1px solid #d5deea;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.addressing-plan h2 {
+    margin: 0 8px 8px;
+    color: #33475e;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.addressing-plan ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.addressing-plan li + li {
+    margin-top: 3px;
+}
+
+.addressing-plan button {
+    width: 100%;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 2px 6px;
+    align-items: start;
+    min-height: 40px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #24364b;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.addressing-plan button:hover {
+    background: #eef3f8;
+}
+
+.addressing-plan button[aria-current="step"] {
+    font-weight: 600;
+    border-color: #bed1e5;
+    background: #e2edf8;
+    color: #173d61;
+}
+
+.addressing-plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 6px 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--addressing-line);
+}
+
+.addressing-plan-header p {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.addressing-plan li {
+    position: relative;
+}
+
+.addressing-plan li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    bottom: -16px;
+    inset-inline-start: 16px;
+    width: 1px;
+    background: var(--addressing-line);
+    pointer-events: none;
+}
+
+.addressing-plan-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 9px;
+    height: 9px;
+    margin: 6px auto 0;
+    border-radius: 50%;
+    background: var(--addressing-muted);
+}
+
+.addressing-plan button[aria-current="step"] .addressing-plan-marker {
+    background: var(--addressing-accent);
+    box-shadow: 0 0 0 3px rgb(153 202 255 / 22%);
+}
+
+.addressing-workspace {
+    min-width: 0;
+}
+
+.addressing-view .addressing-content {
+    box-sizing: content-box;
+    max-width: 780px;
+    margin-inline: auto;
+    padding: 8px clamp(20px, 4vw, 64px) 48px;
+    background: #fff;
+    color: #172539;
+    overflow-wrap: anywhere;
+}
+
+.addressing-content h2 {
+    margin: 5px 0 12px;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.addressing-content > .addressing-material {
+    container: lesson / inline-size;
+    margin-top: 1.25rem;
+}
+
+.addressing-material .firewall-preview-action button {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--addressing-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.addressing-content > .addressing-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #dce4ee;
+}
+
+.addressing-actions button,
+.addressing-content > .addressing-actions button {
+    min-height: 42px;
+    background: #284766;
+}
+
+.addressing-content > .addressing-actions button:hover {
+    background: #203b56;
+}
+
+.addressing-material button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.addressing-view :is(button, input, select):focus-visible {
+    outline: 2px solid var(--addressing-accent);
+    outline-offset: 3px;
+}
+
+.addressing-plan button:focus-visible {
+    outline: 2px solid #285985;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+
+    .addressing-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .addressing-view .addressing-content {
+        padding-inline: 0;
+    }
+}
+
+@media (min-width: 901px) {
+    .addressing-view .addressing-content--wide {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 96rem;
+        padding: clamp(24px, 2.2vw, 40px) clamp(24px, 2.6vw, 48px) 48px;
+    }
+
+    .addressing-shell {
+        display: grid;
+        grid-template-columns: 304px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        padding: 0;
+    }
+
+    .addressing-layout {
+        display: contents;
+    }
+
+    .addressing-plan {
+        padding: 18px 16px;
+        border: 0;
+        border-inline-end: 1px solid #d5deea;
+        border-radius: 0;
+        background: #f0f5fa;
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: stretch;
+    }
+
+
+    .addressing-workspace {
+        grid-column: 2;
+        grid-row: 2;
+        width: 100%;
+    }
+
+}
+.addressing-view .addressing-plan h2 {
+    margin-bottom: 10px;
+    color: #172f49;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.addressing-view .addressing-plan button {
+    min-height: 46px;
+    padding: 10px 8px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.addressing-view .addressing-plan button[aria-current="step"] {
+    font-weight: 700;
+}
+
+.addressing-view .addressing-plan li + li {
+    margin-top: 5px;
+}
+
+/* Interaktywna lekcja IPv4 */
+
+/* Ciemny motyw lekcji i ćwiczeń */
+.addressing-view.addressing-dark {
+    color-scheme: dark;
+    --addressing-text: #e8f0fc;
+    --addressing-muted: #a9bdd5;
+    --addressing-line: #344b67;
+    --addressing-accent: #99caff;
+    --addressing-selected: #203d60;
+    --module-panel: #142337;
+    --module-raised: #1b2e46;
+    --module-input: #101c2b;
+    --module-primary: #235583;
+    --module-success: #a2f1d4;
+    --module-success-bg: #133a33;
+    --module-warning: #ffda92;
+    --module-error: #ffb5b4;
+    background: #0c1523;
+
+    & :is(.addressing-plan) {
+        background: var(--module-panel);
+        border-color: var(--addressing-line);
+        color: var(--addressing-text);
+    }
+
+    & :is(.addressing-plan h2) {
+        color: var(--addressing-muted);
+    }
+
+    & :is(.addressing-plan button, .addressing-content) {
+        color: var(--addressing-text);
+    }
+
+    & :is(.addressing-content > .addressing-actions) {
+        border-color: var(--addressing-line);
+    }
+
+    & :is(.addressing-material input:not([type='radio']):not([type='checkbox']), .addressing-material select) {
+        background: var(--module-input);
+        color: var(--addressing-text);
+        border-color: #506b88;
+    }
+
+    & :is(.firewall-error) {
+        color: var(--module-error);
+    }
+    & input[type='checkbox'] { accent-color: var(--addressing-accent); }
+
+    & :is(.addressing-plan button:hover, .addressing-plan button[aria-current='step']) {
+        background: var(--addressing-selected);
+        border-color: #587da7;
+        color: var(--addressing-text);
+    }
+
+    & :is(.addressing-content > .addressing-actions button) {
+        background: var(--module-primary);
+        border-color: #4577a3;
+        color: #f4f9ff;
+    }
+
+    & :is(.addressing-content > .addressing-actions button):hover:enabled {
+        background: #2d6798;
+    }
+
+    & :is(.addressing-content h2, .addressing-content h3) {
+        color: var(--addressing-text);
+    }
+
+    & :is(button, input, select):focus-visible {
+        outline: 2px solid #a6d2ff;
+        outline-offset: 3px;
+    }
+}
+
+.addressing-view.addressing-dark .addressing-content {
+    background: transparent;
+    color: var(--addressing-text);
+}
+
+.addressing-view.addressing-dark input::placeholder {
+    color: var(--addressing-muted);
+    opacity: 1;
+}
+
+@media (min-width: 901px) {
+
+    .addressing-plan-sticky {
+        position: sticky;
+        top: 18px;
+        max-height: calc(100dvh - 36px);
+        overflow-y: auto;
+    }
+}
+
+.addressing-content > .addressing-actions.addressing-lesson-actions {
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 20px;
+}
+
+.addressing-lesson-actions .addressing-lesson-progress {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 200px;
+    max-width: 260px;
+    font-size: .86rem;
+}
+
+.addressing-lesson-progress span {
+    color: var(--addressing-muted);
+}
+
+.addressing-lesson-progress progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--addressing-accent);
+}
+
+.addressing-view .addressing-content > .addressing-actions.addressing-lesson-actions button {
+    margin-inline-start: auto;
+    border: 1px solid transparent;
+    background: #12629c;
+    color: #fff;
+    font-weight: 700;
+}
+
+.addressing-dark .addressing-content > .addressing-actions.addressing-lesson-actions button {
+    background: #38bdf8;
+    color: #082033;
+}
+
+.addressing-view .addressing-content > .addressing-actions.addressing-lesson-actions button:hover {
+    filter: brightness(1.13);
+}
+
+.addressing-shell .addressing-layout { margin-top: 0; }
+
+.addressing-view .addressing-content--ipv4 {
+    font-family: Inter, Geist, "Segoe UI", sans-serif;
+}
+
+.addressing-dark .addressing-shell { background: #0b1120; }
+.addressing-dark .addressing-content--ipv4 { --module-panel: #0f172a; }
+
+.addressing-content--ipv4 > .ipv4-lesson-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: .65rem .8rem;
+    border: 1px solid var(--addressing-line);
+    border-radius: .55rem;
+    background: var(--module-panel);
+}
+
+.ipv4-lesson-actions .addressing-lesson-progress progress { accent-color: #4f7cf4; }
+
+.addressing-view .addressing-content > .addressing-actions.ipv4-lesson-actions button {
+    background: #2563eb;
+    color: #fff;
+    transition: background-color .18s ease;
+}
+
+.addressing-view .addressing-content > .addressing-actions.ipv4-lesson-actions button:hover {
+    background: #1d4ed8;
+    filter: none;
+}
+
+@media (min-width: 901px) {
+    .addressing-shell .addressing-workspace { grid-row: 1 / -1; }
+}
+
+.addressing-content .lesson-return {
+    display:inline-flex;align-items:center;gap:8px;margin-left:auto;
+    padding:10px 16px;border:1px solid var(--addressing-line);border-radius:8px;
+    color:var(--nt-action,var(--addressing-accent));text-decoration:none;font-weight:600
+}
+.addressing-content .lesson-return:hover {border-color:currentColor}
+
+/* Nawigacja dwóch części: teoria i ćwiczenia oceniane. */
+.addressing-plan section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--addressing-line); }
+.addressing-dark .addressing-plan section + section { border-color: var(--addressing-line); }
+.addressing-view .learn-ex-article { padding-block-start: 24px; }
+.addressing-view .learn-ex-article .addressing-material { margin-top: 0; }

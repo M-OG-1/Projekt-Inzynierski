@@ -1,4 +1,4 @@
-export function decodeApiBody(body) {
+function decodeApiBody(body) {
     if (body && typeof body === 'object' && Object.hasOwn(body, 'api_status')) {
         return {
             success: body.api_status === 'OK',

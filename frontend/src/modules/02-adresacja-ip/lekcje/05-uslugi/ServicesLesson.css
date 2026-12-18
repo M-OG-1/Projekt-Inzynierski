@@ -1,0 +1,147 @@
+.svc-lesson {
+    --svc-accent: var(--addressing-accent, var(--protocol-tcp));
+    --svc-fill: var(--addressing-selected, var(--protocol-active));
+    overflow-wrap: anywhere;
+}
+
+.svc-panel {
+    display: grid;
+    gap: 1rem;
+    margin-top: .8rem;
+    padding: clamp(.75rem, 1.5vw, 1.25rem);
+}
+
+.svc-path, .svc-route {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .6rem;
+}
+
+.svc-lesson :is(.svc-path, .svc-options) button {
+    border: 1px solid var(--addressing-line);
+    border-radius: .5rem;
+    color: var(--addressing-text);
+    background: var(--protocol-surface);
+    padding: .45rem .8rem;
+    font-size: .94rem;
+}
+
+.svc-lesson :is(.svc-path, .svc-options) button:hover {
+    border-color: var(--svc-accent);
+}
+
+.svc-lesson :is(.svc-path, .svc-options) button[aria-pressed=true] {
+    background: var(--svc-fill);
+    border-color: var(--svc-accent);
+    box-shadow: inset 0 -2px var(--svc-accent);
+}
+
+.svc-path button, .svc-route > div {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: .3rem;
+    text-align: center;
+    position: relative;
+    min-width: 0;
+    min-height: 7rem;
+}
+
+.svc-panel svg, .svc-panel h4, .svc-lesson .svc-records dt {
+    color: var(--svc-accent);
+}
+
+.svc-lesson code {
+    font-size: .91rem;
+}
+
+.svc-lesson .svc-records {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.svc-records code {
+    color: var(--addressing-muted);
+}
+
+.svc-options, .svc-options > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.svc-options {
+    justify-content: space-between;
+}
+
+.svc-route {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.svc-route > div {
+    border-radius: .5rem;
+    background: var(--protocol-surface);
+    padding: .6rem;
+}
+
+.svc-route > div:nth-child(2) {
+    background: var(--svc-fill);
+    border: 1px solid var(--svc-accent);
+}
+
+.svc-arrow {
+    position: absolute;
+    left: calc(-1rem - 10px);
+    top: calc(50% - 10px);
+}
+
+@container (max-width: 850px) {
+    .svc-path {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .svc-lesson .svc-records {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 690px) {
+    .svc-route {
+        grid-template-columns: 1fr;
+    }
+
+    .svc-route > div {
+        min-height: 0;
+    }
+
+    .svc-arrow {
+        top: calc(-1rem - 10px);
+        left: calc(50% - 10px);
+        transform: rotate(90deg);
+    }
+
+    .svc-path {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .svc-path button:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (max-width: 430px) {
+    .svc-lesson .svc-records, .svc-path {
+        grid-template-columns: 1fr;
+    }
+
+    .svc-path button {
+        min-height: 0;
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        text-align: left;
+    }
+
+    .svc-path svg {
+        grid-row: span 2;
+    }
+}

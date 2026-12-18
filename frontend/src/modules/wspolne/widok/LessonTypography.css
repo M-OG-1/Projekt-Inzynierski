@@ -1,0 +1,104 @@
+/* Jedna skala dla lekcji. Wartości rem respektują rozmiar tekstu ustawiony w przeglądarce. */
+.addressing-view {
+    --lesson-title: clamp(1.875rem, 1.625rem + .6vw, 2.125rem);
+    --lesson-section: clamp(1.375rem, 1.2rem + .5vw, 1.625rem);
+    --lesson-heading: 1.125rem;
+    --lesson-intro: 1.125rem;
+    --lesson-prose: clamp(1rem, .96rem + .14vw, 1.125rem);
+    --lesson-text: 1rem;
+    --lesson-control: clamp(.9375rem, .875rem + .25vw, 1rem);
+    --lesson-label: .875rem;
+    --lesson-measure: 76ch;
+    --lesson-space: clamp(2rem, 2.6vw, 3rem);
+    --lesson-gutter: clamp(1.25rem, 2vw, 2.25rem);
+    --lesson-leading: 1.7;
+}
+
+.addressing-view .addressing-content {
+    --addressing-muted: #465970;
+    font-size: var(--lesson-text);
+    line-height: 1.55;
+}
+.addressing-dark .addressing-content { --addressing-muted: #bed0e4; }
+.addressing-view .addressing-content .ng { --copy: var(--addressing-muted); }
+
+/* Tytuły, sekcje i karty */
+.addressing-view .addressing-content > h1 {
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -.02em;
+    font-size: var(--lesson-title);
+    font-weight: 700;
+    line-height: 1.25;
+}
+.addressing-view .addressing-content .addressing-material :is(h2,h3) {
+    font-size: var(--lesson-section);
+    line-height: 1.35;
+}
+.addressing-view .addressing-content .addressing-material h4,
+.addressing-view .addressing-content .addressing-material :is(.ipv4-class,.fi-note,.ng-case) h3,
+.addressing-view .addressing-content .addressing-material .ipv4-explorer-title {
+    font-size: var(--lesson-heading);
+    line-height: 1.4;
+}
+.addressing-content .addressing-material :is(h2,h3,h4) {text-wrap:balance}
+.addressing-content .addressing-material > :is(.osi-lesson,.topology-lesson,.network-devices-lesson,.ethernet-lesson,.ipv4-lesson,.subnet-lesson,.ipv6-lesson,.protocol-lesson,.nt.sg3) {
+    row-gap: var(--lesson-space);
+    margin-block: 0;
+}
+.addressing-view .addressing-content .addressing-material :is(.ng-example,.ng-case,.fi-note) :is(li,p) {
+    font-size: var(--lesson-prose);
+    line-height: var(--lesson-leading);
+    max-width: var(--lesson-measure);
+}
+.addressing-view .addressing-content .addressing-material .fi-note h3 {
+    color: var(--coral);
+    margin-bottom: .625rem;
+}
+.addressing-content .addressing-material .ng-reading h3 {margin-bottom: .75rem}
+.addressing-view .addressing-content .addressing-material .ng.intro p {margin:0}
+
+/* Akapity teorii i wprowadzenie */
+.addressing-view .addressing-content :is(.nt,.ng,.fi41,.ac33,.cia31,.pl-lab) {
+    font-size: var(--lesson-text);
+}
+.addressing-view .addressing-content .addressing-material p {
+    font-size: var(--lesson-text);
+    line-height: 1.55;
+}
+.addressing-view .addressing-content .addressing-material :is(.ng-reading,.ng-final,.fi-reading) :is(p,li,aside) {
+    font-size: var(--lesson-prose);
+    line-height: var(--lesson-leading);
+    max-width: var(--lesson-measure);
+}
+.addressing-view .addressing-content .ng-reading p + p { margin-top: .875rem; }
+.addressing-view .addressing-content .fi-reading { gap: .875rem; }
+.addressing-view .addressing-content .addressing-material .ng.intro p {
+    font-size: var(--lesson-intro);
+    line-height: var(--lesson-leading);
+    max-width: var(--lesson-measure);
+}
+
+/* Sterowanie, dane techniczne i podpisy */
+.addressing-view .addressing-content .addressing-material :is(button,input,select),
+.addressing-view .addressing-content .addressing-actions :is(a,button),
+.addressing-view .addressing-plan button,
+.addressing-view .addressing-content .nt-links a {
+    font-size: var(--lesson-control);
+}
+.addressing-view .addressing-content .addressing-material :is(code,pre,dd,table,td,th,caption,.subnet-console,.fi-rule,.fi-fields > div,.osi-tcp-layer,.cia-map,.ac-rule,.devices-status,.devices-hint,.devices-outputs li,.wo-packet dd) {
+    font-size: var(--lesson-text);
+}
+.addressing-view .addressing-content .addressing-material :is(code,dd,th,td) {
+    overflow-wrap: anywhere;
+}
+.addressing-view .addressing-content .addressing-material :is(small, dt, .ipv4-badge, .ipv4-legend span, .ipv4-range-labels, .ipv6-badge, .ipv6-copy span, .subnet-choice span, .subnet-segment span, .subnet-isolation, .protocol-examples, .pl-foot, .osi-pdu-badge, .osi-model-headings, .topology-tag, .topology-node-label, .device-layer, .device-card footer, .ethernet-pill, .ethernet-size, .cia-tags span, .ac33 b[data-tone], .risk-grid span, .fi-options > strong, .fi-line span, .fw-decision, .rb5-result b, .as-controls span, .as-controls b, .as-frame td b),.addressing-view .addressing-content .addressing-lesson-progress {
+    font-size: var(--lesson-label);
+    line-height: 1.45;
+}
+.addressing-view .addressing-content .addressing-material :is(.ipv4-controls label,.devices-controls label,.rb5-fields label,.subnet-choice strong) {
+    font-size: var(--lesson-text);
+}
+
+/* Suwak zajmuje całą szerokość etykiety, bez domyślnych marginesów przeglądarki. */
+.addressing-content .learn input[type="range"] { margin-inline: 0; }

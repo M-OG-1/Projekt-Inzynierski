@@ -1,0 +1,21 @@
+// Klucz to identyfikator sekcji, niezależny od filtrów i kolejności kart.
+export const moduleThemes = {
+    'podstawy-sieci': {color:'#4acbfa', ink:'#006682', tags:['OSI', 'Topologie', 'Ethernet'],
+        description:'Poznaj modele OSI i TCP/IP, topologie sieciowe oraz zasady działania urządzeń sieciowych.'},
+    s02: {color:'#49a6ff', ink:'#125aa6', tags:['IPv4', 'CIDR', 'TCP/UDP'],
+        description:'Naucz się planować adresację IPv4 i IPv6, dzielić sieci na podsieci i śledzić działanie protokołów.'},
+    s03: {color:'#ff776e', ink:'#b3362e', tags:['Firewall', 'Polityki', 'Filtrowanie'],
+        description:'Sprawdź, jak zapora analizuje pakiety i decyduje, który ruch przepuścić, a który zablokować.'},
+    s04: {color:'#bd8bff', ink:'#7737b6', tags:['ACL', 'Kolejność reguł', 'Symulacja'],
+        description:'Twórz reguły filtrowania ruchu i sprawdzaj, jak ich kolejność wpływa na bezpieczeństwo sieci.'},
+    s05: {color:'#2dd4aa', ink:'#006951', tags:['VLAN', 'DMZ', 'Strefy'],
+        description:'Projektuj strefy bezpieczeństwa i kontroluj dostęp do zasobów sieciowych.'},
+    s06: {color:'#869fff', ink:'#364ca3', tags:['Logi', 'Analiza ruchu', 'Diagnostyka'],
+        description:'Analizuj logi zapory, wykrywaj błędy konfiguracji i sprawdzaj skuteczność poprawek.'},
+    'security-basics': {color:'#ffa45c', ink:'#9a4500', tags:['CIA', 'Ryzyko', 'Uprawnienia'],
+        description:'Poznaj najważniejsze zagrożenia, zasady ochrony informacji i metody oceny ryzyka.'},
+    'secure-communication': {color:'#f5cf54', ink:'#815e00', tags:['TLS', 'VPN', 'IPsec'],
+        description:'Poznaj mechanizmy szyfrowania, rolę certyfikatów cyfrowych i zasady bezpiecznego dostępu przez VPN.'},
+    'incident-response': {color:'#fc89b9', ink:'#a02962', tags:['Incydenty', 'Izolacja', 'Odzyskiwanie'],
+        description:'Naucz się rozpoznawać incydenty, ograniczać ich skutki i przywracać prawidłowe działanie sieci.'},
+}

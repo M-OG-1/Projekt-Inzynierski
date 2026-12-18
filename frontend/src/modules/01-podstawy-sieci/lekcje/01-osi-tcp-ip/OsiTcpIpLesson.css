@@ -1,0 +1,326 @@
+.osi-lesson {
+    --osi-surface: #fff;
+    --osi-panel: #f2f6fb;
+    --osi-line: #d3deea;
+    --osi-copy: #52657a;
+    --osi-label: #52657a;
+    --osi-link: #627891;
+    display: grid;
+    gap: clamp(20px, 3vw, 32px);
+    container-type: inline-size;
+}
+
+.addressing-dark .osi-lesson {
+    --osi-surface: #131c2e;
+    --osi-panel: #1b2a40;
+    --osi-line: rgba(148, 163, 184, .17);
+    --osi-copy: #b6c4d6;
+    --osi-label: #94a3b8;
+    --osi-link: #8395ad;
+}
+
+.osi-lesson-intro {
+    margin: 0;
+    color: var(--osi-copy);
+    line-height: 1.55;
+}
+
+.osi-lesson h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+.osi-models {
+    display: grid;
+    gap: 5px;
+}
+
+.osi-models,
+.osi-details {
+    padding: clamp(8px, 2vw, 20px);
+    border: 1px solid var(--osi-line);
+    border-radius: 12px;
+    background: var(--osi-surface);
+}
+
+.osi-model-headings,
+.osi-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(29px, 9cqi, 72px) minmax(0, 1fr);
+    gap: 4px;
+}
+
+.osi-model-headings {
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: .86rem;
+    color: var(--osi-copy);
+}
+
+.osi-model-headings strong:last-child {
+    grid-column: 3;
+}
+
+.osi-group {
+    align-items: stretch;
+}
+
+.osi-group[data-group="application"] {
+    --osi-band: #6a4299;
+    --osi-pair: #593481;
+}
+
+.osi-group[data-group="transport"] {
+    --osi-band: #265f96;
+    --osi-pair: #204f7d;
+}
+
+.osi-group[data-group="internet"] {
+    --osi-band: #22717a;
+    --osi-pair: #195e66;
+}
+
+.osi-group[data-group="access"] {
+    --osi-band: #26734f;
+    --osi-pair: #215e43;
+}
+
+.osi-stack {
+    display: grid;
+    grid-auto-rows: minmax(40px, 1fr);
+    gap: 4px;
+    min-width: 0;
+}
+
+.osi-layer,
+.osi-tcp-layer {
+    min-width: 0;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.osi-layer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(4px, 1cqi, 9px);
+    padding: 5px clamp(4px, 1cqi, 10px);
+    background: var(--osi-band);
+    font: inherit;
+    font-size: .88rem;
+    text-align: start;
+    cursor: pointer;
+}
+
+.osi-layer:hover {
+    background: var(--osi-pair);
+}
+
+.osi-layer[aria-pressed="true"],
+.osi-group[data-active="true"] .osi-tcp-layer {
+    border-color: #fff;
+    outline: 2px solid var(--addressing-accent);
+    outline-offset: -1px;
+}
+
+.osi-layer:focus-visible,
+.osi-layer-picker button:focus-visible {
+    outline: 2px solid var(--addressing-accent);
+    outline-offset: 2px;
+}
+
+.osi-layer-number {
+    font-weight: 750;
+}
+
+.osi-layer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px 6px;
+}
+
+.osi-pdu-badge {
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .22);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.osi-connector {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--osi-link);
+}
+
+.osi-group[data-active="true"] .osi-connector {
+    color: var(--addressing-accent);
+}
+
+.osi-connector::before {
+    content: "";
+    flex: 1;
+    border-top: 1px solid currentColor;
+}
+
+.osi-connector svg {
+    flex: none;
+    margin-inline-start: -4px;
+}
+
+.osi-connector[data-grouped="true"] {
+    padding-inline-start: 9px;
+}
+
+.osi-connector[data-grouped="true"]::after {
+    content: "";
+    position: absolute;
+    inset-block: 20px;
+    inset-inline-start: 0;
+    width: 9px;
+    border: 1px solid currentColor;
+    border-inline-start: 0;
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+}
+
+.osi-tcp-layer {
+    display: grid;
+    place-content: center;
+    gap: 2px;
+    padding: 5px;
+    background: var(--osi-pair);
+    text-align: center;
+    font-size: .82rem;
+}
+
+.osi-layer-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.osi-layer-picker button {
+    min-height: 36px;
+    padding: 5px 9px;
+    border: 1px solid var(--osi-line);
+    border-radius: 6px;
+    background: var(--osi-panel);
+    color: inherit;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.osi-layer-picker button[aria-pressed="true"] {
+    border-color: var(--addressing-accent);
+    background: var(--addressing-selected);
+    font-weight: 700;
+}
+
+.osi-details {
+    line-height: 1.55;
+}
+
+.osi-details h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.osi-details dl,
+.osi-details dd {
+    margin: 0;
+}
+
+.osi-details dl > div {
+    display: grid;
+    gap: 4px 16px;
+    padding-block: 8px;
+}
+
+.osi-details dl > div + div {
+    border-top: 1px solid var(--osi-line);
+}
+
+.osi-details dt {
+    color: var(--osi-label);
+    font-weight: 650;
+    font-size: .87rem;
+}
+
+@container (min-width: 500px) {
+    .osi-details dl > div {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+}
+
+.osi-path {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.65rem;
+    margin-block: 1rem;
+}
+
+.osi-path button {
+    display: grid;
+    position: relative;
+    gap: .15rem;
+    padding: .65rem .35rem;
+    border-radius: .55rem;
+    border: 1px solid var(--osi-line);
+    background: var(--osi-panel);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.osi-path button:hover, .osi-path button[aria-pressed=true] {
+    color: var(--addressing-accent);
+    background: var(--addressing-selected);
+    border-color: var(--addressing-accent);
+}
+
+.osi-path svg {
+    position: absolute;
+    left: calc(100% + .825rem - 7px);
+    top: calc(50% - 8px);
+    color: var(--osi-link);
+}
+
+.osi-path + .osi-details {
+    margin-bottom: .8rem;
+    line-height: 1.6;
+}
+
+@container (max-width: 610px) {
+    .osi-path {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .osi-path button {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .45rem .8rem;
+    }
+
+    .osi-path small {
+        width: 4rem;
+    }
+
+    .osi-path svg {
+        left: calc(50% - 8px);
+        top: calc(100% + .625rem - 7px);
+        transform: rotate(90deg);
+    }
+}
